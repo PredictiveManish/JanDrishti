@@ -13,6 +13,13 @@ Configuration (environment variables):
                                  this app, so cross-origin is blocked)
     HOST=0.0.0.0                 bind address
     PORT=8000                    bind port
+    PIB_REFRESH_INTERVAL_MINUTES=60
+                                 in-process scheduler: fetch PIB releases
+                                 every N minutes while the app runs
+                                 (0 disables; first run happens shortly
+                                 after startup)
+    PIB_INITIAL_REFRESH_DELAY_SECONDS=30
+                                 delay before the first scheduled fetch
 
 Run:
     uvicorn main:app --reload        (from the backend/ directory)
@@ -42,7 +49,8 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime, timezone
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -60,6 +68,8 @@ import fetch_pib  # noqa: E402  (module-level import so tests can monkeypatch it
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
+
+log = logging.getLogger("jandrishti.api")
 
 # ── configuration (environment-driven) ────────────────────────────────────────
 DEBUG = os.getenv("DEBUG", "").strip().lower() in ("1", "true", "yes", "on")
@@ -81,11 +91,73 @@ def _resolve_cors_origins() -> list[str]:
 
 ALLOWED_ORIGINS = _resolve_cors_origins()
 
+
+# ── scheduled PIB refresh (in-process, no external cron needed) ──────────────
+def _int_env(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+
+
+def _scheduled_pib_refresh() -> None:
+    """Job body: safe to fail — pipeline handles degradation internally."""
+    try:
+        result = fetch_pib.fetch_with_retries(limit=40)
+        if result.get("ok"):
+            log.info("[scheduler] PIB refresh OK: %s releases via %s",
+                     result["count"], result["source"])
+        else:
+            log.warning("[scheduler] PIB refresh failed: %s (keeping feed from %s)",
+                        result.get("error"), result.get("last_good"))
+    except Exception:  # absolute safety net — the job must never crash the app
+        log.exception("[scheduler] PIB refresh job crashed")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    interval = _int_env("PIB_REFRESH_INTERVAL_MINUTES", 60)
+    initial_delay = _int_env("PIB_INITIAL_REFRESH_DELAY_SECONDS", 30)
+    scheduler = None
+    if interval > 0:
+        try:
+            from apscheduler.schedulers.background import BackgroundScheduler
+            from apscheduler.triggers.interval import IntervalTrigger
+
+            scheduler = BackgroundScheduler(timezone="UTC")
+            scheduler.add_job(
+                _scheduled_pib_refresh,
+                IntervalTrigger(
+                    minutes=interval,
+                    start_date=datetime.now(timezone.utc) + timedelta(seconds=initial_delay),
+                ),
+                id="pib_refresh",
+                max_instances=1,
+                coalesce=True,
+            )
+            scheduler.start()
+            log.info("PIB scheduler started: every %d min (first run in ~%ds)",
+                     interval, initial_delay)
+        except ImportError:
+            log.warning("APScheduler not installed — scheduled PIB refresh disabled "
+                        "(pip install apscheduler)")
+    else:
+        log.info("PIB scheduler disabled (PIB_REFRESH_INTERVAL_MINUTES=0)")
+    log.info("JanDrishti starting | mode=%s | cors_origins=%s | refresh_interval=%s min",
+             "debug" if DEBUG else "production", ALLOWED_ORIGINS or "same-origin-only",
+             interval if interval > 0 else "off")
+    yield
+    if scheduler:
+        scheduler.shutdown(wait=False)
+        log.info("PIB scheduler stopped")
+
+
 app = FastAPI(
     title="JanDrishti API",
     description=("Indian government transparency platform — central ministries, "
                  "all 28 states, budgets, expenditure, CAG findings, and a live PIB feed."),
-    version="1.2.0",
+    version="1.3.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
