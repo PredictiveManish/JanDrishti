@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""
+JanDrishti Backend — FastAPI
+============================
+Serves all platform data as JSON endpoints and hosts the frontend.
+
+Run:
+    uvicorn main:app --reload        (from the backend/ directory)
+    # then open http://localhost:8000
+
+Endpoints:
+    GET  /                      -> frontend (index.html)
+    GET  /api/health            -> service status
+    GET  /api/meta              -> dataset metadata & counts
+    GET  /api/positions         -> constitutional positions
+    GET  /api/ministers          -> council of ministers (cabinet, MoS-IC, MoS)
+    GET  /api/ministries        -> 52 union ministries w/ secretaries
+    GET  /api/states            -> 28 states w/ cabinets
+    GET  /api/uts               -> 8 union territories
+    GET  /api/union-budget      -> allocations, schemes, taxpayer facts
+    GET  /api/state-budgets     -> all 28 state budgets
+    GET  /api/expenditure       -> actuals, utilisation, CAG, states combined
+    GET  /api/vigilance         -> taxpayer red flags
+    GET  /api/sources           -> data source registry
+    GET  /api/updates           -> latest PIB press releases
+    POST /api/updates/refresh   -> run the PIB pipeline NOW, return fresh items
+"""
+import json
+import logging
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel
+
+# Make the pipelines package importable (backend/pipelines/fetch_pib.py)
+_PIPELINE_DIR = Path(__file__).resolve().parent / "pipelines"
+if str(_PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(_PIPELINE_DIR))
+import fetch_pib  # noqa: E402  (module-level import so tests can monkeypatch it)
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
+
+app = FastAPI(
+    title="JanDrishti API",
+    description="Indian government transparency platform — central ministries, all 28 states, budgets, expenditure, CAG findings, and a live PIB feed.",
+    version="1.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # tighten for production
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ── helpers ──────────────────────────────────────────────────────────────────
+def load(name: str) -> Any:
+    path = DATA_DIR / name
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"dataset '{name}' not found")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ── core endpoints ──────────────────────────────────────────────────────────
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "time": datetime.now(timezone.utc).isoformat(), "version": "1.1.0"}
+
+
+@app.get("/api/meta")
+def meta():
+    return load("meta.json")
+
+
+@app.get("/api/positions")
+def positions():
+    return load("positions.json")
+
+
+@app.get("/api/ministers")
+def ministers():
+    return load("ministers.json")
+
+
+@app.get("/api/ministries")
+def ministries():
+    return load("ministries.json")
+
+
+@app.get("/api/states")
+def states():
+    return load("states.json")
+
+
+@app.get("/api/uts")
+def uts():
+    return load("uts.json")
+
+
+@app.get("/api/union-budget")
+def union_budget():
+    return load("union_budget.json")
+
+
+@app.get("/api/state-budgets")
+def state_budgets():
+    return load("state_budgets.json")
+
+
+@app.get("/api/expenditure")
+def expenditure():
+    return load("expenditure.json")
+
+
+@app.get("/api/vigilance")
+def vigilance():
+    return load("vigilance.json")
+
+
+@app.get("/api/sources")
+def sources():
+    return load("sources.json")
+
+
+@app.get("/api/updates")
+def updates():
+    return load("pib_updates.json")
+
+
+@app.get("/api/updates/status")
+def updates_status():
+    """Pipeline health: last success / last attempt / last error."""
+    path = DATA_DIR / "pib_status.json"
+    if not path.exists():
+        return {
+            "last_success": None,
+            "last_attempt": None,
+            "last_error": None,
+            "source": None,
+            "item_count": 0,
+            "note": "pipeline has never run",
+        }
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ── live PIB refresh ────────────────────────────────────────────────────────
+class RefreshResponse(BaseModel):
+    ok: bool
+    count: int
+    fetched_at: str | None = None
+    source: str | None = None
+    message: str
+    error: str | None = None
+    last_good: str | None = None
+
+
+@app.post("/api/updates/refresh")
+def refresh_updates():
+    """Run the PIB pipeline on demand.
+
+    Returns 200 with ok=False (and the last-known-good details) when
+    pib.gov.in rejects us — the client always gets a structured answer.
+    """
+    try:
+        result = fetch_pib.fetch_with_retries(limit=40)
+    except Exception as e:  # absolute safety net — never 500 on upstream trouble
+        log.exception("PIB refresh crashed unexpectedly")
+        items, last_good = fetch_pib._read_last_good()
+        return RefreshResponse(
+            ok=False, count=len(items), last_good=last_good,
+            message="Pipeline error — serving last-known-good feed",
+            error=str(e),
+        )
+    if result.get("ok"):
+        return RefreshResponse(
+            ok=True, count=result["count"], fetched_at=result["fetched_at"],
+            source=result["source"],
+            message=f"Fetched {result['count']} press releases from PIB",
+        )
+    return RefreshResponse(
+        ok=False, count=result.get("count", 0),
+        last_good=result.get("last_good"),
+        error=result.get("error"),
+        message=("PIB rejected the request (bot detection) — "
+                 "serving last-known-good feed"),
+    )
+
+
+# ── aggregated load (single round-trip for the frontend) ───────────────────
+@app.get("/api/all")
+def all_data():
+    return {
+        "meta": load("meta.json"),
+        "constitutionalPositions": load("positions.json"),
+        "cabinetMinisters": load("ministers.json")["cabinet"],
+        "mosIC": load("ministers.json")["mos_independent_charge"],
+        "mos": load("ministers.json")["mos"],
+        "ministries": load("ministries.json"),
+        "states": load("states.json"),
+        "uts": load("uts.json"),
+        "budget": load("union_budget.json")["headline"],
+        "ministryBudgets": load("union_budget.json")["ministry_budgets"],
+        "schemeBudgets": load("union_budget.json")["scheme_budgets"],
+        "stateBudgets": load("state_budgets.json"),
+        "unionActuals": load("expenditure.json")["union_actuals"],
+        "schemeUtilisation": load("expenditure.json")["scheme_utilisation"],
+        "cagHighlights": load("expenditure.json")["cag_highlights"],
+        "statesCombined": load("expenditure.json")["states_combined"],
+        "vigilance": load("vigilance.json"),
+        "dataSources": load("sources.json"),
+        "pibUpdates": load("pib_updates.json"),
+        "pibStatus": updates_status(),
+    }
+
+
+# ── frontend ────────────────────────────────────────────────────────────────
+@app.get("/")
+def index():
+    index_path = FRONTEND_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(index_path)
+    return JSONResponse(
+        {"detail": "frontend/index.html not found — API is running at /api/health"},
+        status_code=404,
+    )
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
