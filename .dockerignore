@@ -1,0 +1,33 @@
+# VCS
+.git/
+.gitignore
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tests (not needed in the image)
+backend/tests/
+
+# Env & secrets
+.env
+.env.*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Docs & packaging (not needed at runtime)
+README.md
+*.zip
+*.log
