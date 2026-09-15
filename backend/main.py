@@ -4,6 +4,16 @@ JanDrishti Backend — FastAPI
 ============================
 Serves all platform data as JSON endpoints and hosts the frontend.
 
+Configuration (environment variables):
+    DEBUG=1                      dev mode: permissive CORS ("*"), verbose
+    ALLOWED_ORIGINS              comma-separated CORS allowlist, e.g.
+                                 "https://jandrishti.in,https://www.jandrishti.in"
+                                 (in DEBUG mode, defaults to "*"; otherwise
+                                 same-origin only — the frontend is served by
+                                 this app, so cross-origin is blocked)
+    HOST=0.0.0.0                 bind address
+    PORT=8000                    bind port
+
 Run:
     uvicorn main:app --reload        (from the backend/ directory)
     # then open http://localhost:8000
@@ -13,7 +23,7 @@ Endpoints:
     GET  /api/health            -> service status
     GET  /api/meta              -> dataset metadata & counts
     GET  /api/positions         -> constitutional positions
-    GET  /api/ministers          -> council of ministers (cabinet, MoS-IC, MoS)
+    GET  /api/ministers         -> council of ministers (cabinet, MoS-IC, MoS)
     GET  /api/ministries        -> 52 union ministries w/ secretaries
     GET  /api/states            -> 28 states w/ cabinets
     GET  /api/uts               -> 8 union territories
@@ -23,7 +33,10 @@ Endpoints:
     GET  /api/vigilance         -> taxpayer red flags
     GET  /api/sources           -> data source registry
     GET  /api/updates           -> latest PIB press releases
-    POST /api/updates/refresh   -> run the PIB pipeline NOW, return fresh items
+    GET  /api/updates/status    -> pipeline health (last success/error)
+    POST /api/updates/refresh   -> run the PIB pipeline NOW; returns a
+                                   structured result (ok=false + last_good
+                                   on upstream failure, never a raw 502)
 """
 import json
 import logging
@@ -48,16 +61,37 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
+# ── configuration (environment-driven) ────────────────────────────────────────
+DEBUG = os.getenv("DEBUG", "").strip().lower() in ("1", "true", "yes", "on")
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "8000"))
+
+
+def _resolve_cors_origins() -> list[str]:
+    """ALLOWED_ORIGINS wins; else "*" only in DEBUG; else none (same-origin)."""
+    raw = os.getenv("ALLOWED_ORIGINS", "").strip()
+    if raw:
+        return [o.strip() for o in raw.split(",") if o.strip()]
+    if DEBUG:
+        return ["*"]  # dev convenience only
+    # Production default: the frontend is served by this app, so no
+    # cross-origin access is needed — CORS blocks everything else.
+    return []
+
+
+ALLOWED_ORIGINS = _resolve_cors_origins()
+
 app = FastAPI(
     title="JanDrishti API",
-    description="Indian government transparency platform — central ministries, all 28 states, budgets, expenditure, CAG findings, and a live PIB feed.",
-    version="1.1.0",
+    description=("Indian government transparency platform — central ministries, "
+                 "all 28 states, budgets, expenditure, CAG findings, and a live PIB feed."),
+    version="1.2.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten for production
-    allow_methods=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -238,4 +272,4 @@ def index():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=HOST, port=PORT)
