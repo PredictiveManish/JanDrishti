@@ -191,7 +191,7 @@ def parse_rss(content: bytes):
         link = getattr(entry, "link", "")
         summary = _clean_summary(getattr(entry, "summary", ""))
         date = None
-        for attr in ("published", "updated"):
+        for attr in ("published_parsed", "updated_parsed"):
             val = getattr(entry, attr, None)
             if val:
                 try:
