@@ -1,7 +1,15 @@
 {
+<<<<<<< HEAD
   "last_success": "2026-12-26 15:01 UTC",
   "last_attempt": "2026-12-26 15:01 UTC",
   "last_error": null,
   "source": "html_listing",
   "item_count": 40
+=======
+  "last_success": "2026-09-28 08:49 UTC",
+  "last_attempt": "2026-09-28 08:49 UTC",
+  "last_error": null,
+  "source": "rss",
+  "item_count": 20
+>>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 }

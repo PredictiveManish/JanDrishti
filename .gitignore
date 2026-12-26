@@ -1,5 +1,9 @@
 # Python
+<<<<<<< HEAD
 __pycache__/
+=======
+__pycache__
+>>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 *.pyc
 *.pyo
 *.egg-info/
