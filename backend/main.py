@@ -63,7 +63,9 @@ from pydantic import BaseModel
 _PIPELINE_DIR = Path(__file__).resolve().parent / "pipelines"
 if str(_PIPELINE_DIR) not in sys.path:
     sys.path.insert(0, str(_PIPELINE_DIR))
+import cadence  # noqa: E402
 import fetch_pib  # noqa: E402  (module-level import so tests can monkeypatch it)
+import radar  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -114,42 +116,65 @@ def _scheduled_pib_refresh() -> None:
         log.exception("[scheduler] PIB refresh job crashed")
 
 
+def _scheduled_radar_sweep() -> None:
+    """Run any government crawlers that are due according to cadence rules."""
+    try:
+        summary = radar.run_due_crawlers(force=False)
+        log.info("[scheduler] Radar sweep: ran=%d skipped=%d",
+                 summary["ran_count"], summary["skipped_count"])
+    except Exception:
+        log.exception("[scheduler] Radar sweep job crashed")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     interval = _int_env("PIB_REFRESH_INTERVAL_MINUTES", 60)
+    radar_interval = _int_env("RADAR_SWEEP_INTERVAL_MINUTES", 15)
     initial_delay = _int_env("PIB_INITIAL_REFRESH_DELAY_SECONDS", 30)
     scheduler = None
-    if interval > 0:
+    if interval > 0 or radar_interval > 0:
         try:
             from apscheduler.schedulers.background import BackgroundScheduler
             from apscheduler.triggers.interval import IntervalTrigger
 
             scheduler = BackgroundScheduler(timezone="UTC")
-            scheduler.add_job(
-                _scheduled_pib_refresh,
-                IntervalTrigger(
-                    minutes=interval,
-                    start_date=datetime.now(timezone.utc) + timedelta(seconds=initial_delay),
-                ),
-                id="pib_refresh",
-                max_instances=1,
-                coalesce=True,
-            )
+            if interval > 0:
+                scheduler.add_job(
+                    _scheduled_pib_refresh,
+                    IntervalTrigger(
+                        minutes=interval,
+                        start_date=datetime.now(timezone.utc) + timedelta(seconds=initial_delay),
+                    ),
+                    id="pib_refresh",
+                    max_instances=1,
+                    coalesce=True,
+                )
+            if radar_interval > 0:
+                scheduler.add_job(
+                    _scheduled_radar_sweep,
+                    IntervalTrigger(
+                        minutes=radar_interval,
+                        start_date=datetime.now(timezone.utc) + timedelta(seconds=initial_delay + 15),
+                    ),
+                    id="radar_sweep",
+                    max_instances=1,
+                    coalesce=True,
+                )
             scheduler.start()
-            log.info("PIB scheduler started: every %d min (first run in ~%ds)",
-                     interval, initial_delay)
+            log.info("Scheduler started | pib=%d min | radar=%d min (first run in ~%ds)",
+                     interval, radar_interval, initial_delay)
         except ImportError:
-            log.warning("APScheduler not installed — scheduled PIB refresh disabled "
+            log.warning("APScheduler not installed — scheduled refresh disabled "
                         "(pip install apscheduler)")
     else:
-        log.info("PIB scheduler disabled (PIB_REFRESH_INTERVAL_MINUTES=0)")
+        log.info("Schedulers disabled via env")
     log.info("JanDrishti starting | mode=%s | cors_origins=%s | refresh_interval=%s min",
              "debug" if DEBUG else "production", ALLOWED_ORIGINS or "same-origin-only",
              interval if interval > 0 else "off")
     yield
     if scheduler:
         scheduler.shutdown(wait=False)
-        log.info("PIB scheduler stopped")
+        log.info("Scheduler stopped")
 
 
 app = FastAPI(
@@ -301,6 +326,87 @@ def refresh_updates():
         message=("PIB rejected the request (bot detection) — "
                  "serving last-known-good feed"),
     )
+
+
+def load_optional(name: str, default: Any = None) -> Any:
+    path = DATA_DIR / name
+    if not path.exists():
+        return default
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+# ── lightweight bootstrap & radar endpoints ────────────────────────────────
+@app.get("/api/bootstrap")
+def bootstrap():
+    """Lightweight initial payload for fast first paint (avoids heavy /api/all reload)."""
+    ub = load("union_budget.json")
+    return {
+        "meta": load("meta.json"),
+        "radar": radar.get_radar_snapshot(),
+        "pibStatus": updates_status(),
+        "ministryBudgets": ub["ministry_budgets"],
+        "budget": ub["headline"],
+    }
+
+
+@app.get("/api/radar")
+def get_radar():
+    """Cadence rules, per-crawler health, changelog diffs, and live crawled items."""
+    snap = radar.get_radar_snapshot()
+    snap["cagReports"] = load_optional("cag_reports.json", [])
+    snap["parliamentBills"] = load_optional("parliament_bills.json", [])
+    snap["cgaLive"] = load_optional("cga_live.json", {})
+    return snap
+
+
+class RadarRunRequest(BaseModel):
+    crawler_id: str | None = None
+    force: bool = False
+
+
+@app.post("/api/radar/run")
+def run_radar(req: RadarRunRequest | None = None):
+    """Run one crawler or all due crawlers (force=True runs all enabled crawlers)."""
+    req = req or RadarRunRequest()
+    if req.crawler_id:
+        try:
+            res = radar.run_single_crawler(req.crawler_id)
+            return {"ok": res.get("ok", False), "mode": "single", "result": res, "radar": radar.get_radar_snapshot()}
+        except KeyError as e:
+            raise HTTPException(status_code=404, detail=str(e))
+    summary = radar.run_due_crawlers(force=req.force)
+    return {"ok": True, "mode": "sweep", "summary": summary, "radar": radar.get_radar_snapshot()}
+
+
+class RuleUpdateRequest(BaseModel):
+    cadence: str | None = None
+    enabled: bool | None = None
+
+
+@app.post("/api/radar/rules/{crawler_id}")
+def update_radar_rule(crawler_id: str, req: RuleUpdateRequest):
+    """Update a crawler's cadence rule (hourly/daily/weekly/monthly/quarterly/yearly) or enabled state."""
+    try:
+        updated = cadence.save_rule_override(crawler_id, cadence=req.cadence, enabled=req.enabled)
+        return {"ok": True, "rule": updated, "radar": radar.get_radar_snapshot()}
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/cag-reports")
+def cag_reports():
+    return load_optional("cag_reports.json", [])
+
+
+@app.get("/api/parliament-bills")
+def parliament_bills():
+    return load_optional("parliament_bills.json", [])
 
 
 # ── aggregated load (single round-trip for the frontend) ───────────────────

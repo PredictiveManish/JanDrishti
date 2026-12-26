@@ -1,0 +1,36 @@
+{
+  "source_name": "OGD Platform India (data.gov.in)",
+  "source_url": "https://data.gov.in/",
+  "cadence": "monthly",
+  "fetched_at": "2026-12-26 15:02 UTC",
+  "page_hash": "b5720e041ceccfb6",
+  "links": [
+    {
+      "title": "CATALOG",
+      "url": "https://data.gov.in/catalogs"
+    },
+    {
+      "title": "View More",
+      "url": "https://data.gov.in/catalogs/"
+    },
+    {
+      "title": "View More",
+      "url": "https://data.gov.in/apis/"
+    },
+    {
+      "title": "Suggest Dataset",
+      "url": "https://data.gov.in/Suggest_Dataset"
+    },
+    {
+      "title": "Suggestions",
+      "url": "https://data.gov.in/suggested-datasets-list"
+    }
+  ],
+  "citation": {
+    "source_name": "OGD Platform India (data.gov.in)",
+    "source_url": "https://data.gov.in/",
+    "cadence": "monthly",
+    "fetched_at": "2026-12-26 15:02 UTC",
+    "published_date": null
+  }
+}

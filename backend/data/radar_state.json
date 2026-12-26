@@ -1,0 +1,79 @@
+{
+  "pib": {
+    "id": "pib",
+    "last_attempt": "2026-12-26 15:01 UTC",
+    "last_success": "2026-12-26 15:01 UTC",
+    "last_error": null,
+    "next_due": "2026-12-26 16:01 UTC",
+    "content_hash": "5358d89b82d1a616",
+    "items_count": 40,
+    "change_detected": true,
+    "source_url": "https://pib.gov.in/AllRelease.aspx"
+  },
+  "parliament": {
+    "id": "parliament",
+    "last_attempt": "2026-12-26 15:01 UTC",
+    "last_success": "2026-12-26 15:01 UTC",
+    "last_error": null,
+    "next_due": "2026-12-27 15:01 UTC",
+    "content_hash": "fdcad556140b00cc",
+    "items_count": 30,
+    "change_detected": true,
+    "source_url": "https://prsindia.org/billtrack"
+  },
+  "cag": {
+    "id": "cag",
+    "last_attempt": "2026-12-26 15:01 UTC",
+    "last_success": "2026-12-26 15:01 UTC",
+    "last_error": null,
+    "next_due": "2027-01-02 15:01 UTC",
+    "content_hash": "39206036eb8e5459",
+    "items_count": 25,
+    "change_detected": true,
+    "source_url": "https://cag.gov.in/en/audit-report"
+  },
+  "cga": {
+    "id": "cga",
+    "last_attempt": "2026-12-26 15:01 UTC",
+    "last_success": "2026-12-26 15:01 UTC",
+    "last_error": null,
+    "next_due": "2027-01-25 15:01 UTC",
+    "content_hash": "ec07432c891152f8",
+    "items_count": 15,
+    "change_detected": true,
+    "source_url": "https://cga.nic.in/"
+  },
+  "datagov": {
+    "id": "datagov",
+    "last_attempt": "2026-12-26 15:02 UTC",
+    "last_success": "2026-12-26 15:02 UTC",
+    "last_error": null,
+    "next_due": "2027-01-25 15:02 UTC",
+    "content_hash": "567fb75247f06062",
+    "items_count": 5,
+    "change_detected": true,
+    "source_url": "https://data.gov.in/"
+  },
+  "ministers_quarterly": {
+    "id": "ministers_quarterly",
+    "last_attempt": "2026-12-26 15:02 UTC",
+    "last_success": "2026-12-26 15:02 UTC",
+    "last_error": null,
+    "next_due": "2027-03-26 15:02 UTC",
+    "content_hash": "b908bd1ca7335b82",
+    "items_count": 1,
+    "change_detected": true,
+    "source_url": "https://www.pmindia.gov.in/en/council-of-ministers/"
+  },
+  "union_budget_yearly": {
+    "id": "union_budget_yearly",
+    "last_attempt": "2026-12-26 15:02 UTC",
+    "last_success": "2026-12-26 15:02 UTC",
+    "last_error": null,
+    "next_due": "2027-12-26 15:02 UTC",
+    "content_hash": "acf6a8d028b9d37a",
+    "items_count": 15,
+    "change_detected": true,
+    "source_url": "https://www.indiabudget.gov.in/"
+  }
+}

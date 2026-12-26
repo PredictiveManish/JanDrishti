@@ -180,26 +180,54 @@ def _now():
 
 # ── source 1: RSS ───────────────────────────────────────────────────────────
 def parse_rss(content: bytes):
-    if feedparser is None:
-        raise RuntimeError("feedparser is not installed (pip install feedparser)")
-    feed = feedparser.parse(content)
     items = []
-    for entry in feed.entries:
-        title = getattr(entry, "title", "").strip()
+    if feedparser is not None:
+        feed = feedparser.parse(content)
+        for entry in feed.entries:
+            title = getattr(entry, "title", "").strip()
+            if not title:
+                continue
+            link = getattr(entry, "link", "")
+            summary = _clean_summary(getattr(entry, "summary", ""))
+            date = None
+            for attr in ("published_parsed", "updated_parsed"):
+                val = getattr(entry, attr, None)
+                if val:
+                    try:
+                        dt = datetime(*val[:6], tzinfo=timezone.utc)
+                        date = dt.strftime("%d %b %Y")
+                        break
+                    except Exception:
+                        pass
+            items.append({
+                "title": title,
+                "ministry": guess_ministry(title, summary),
+                "date": date or datetime.now(timezone.utc).strftime("%d %b %Y"),
+                "url": link,
+                "prid": link.split("PRID=")[-1].split("&")[0] if "PRID=" in link else None,
+                "summary": summary,
+            })
+        return items
+
+    # Built-in XML fallback when feedparser is not installed
+    import email.utils
+    import xml.etree.ElementTree as ET
+
+    root = ET.fromstring(content)
+    for item_el in root.findall(".//item"):
+        title = (item_el.findtext("title") or "").strip()
         if not title:
             continue
-        link = getattr(entry, "link", "")
-        summary = _clean_summary(getattr(entry, "summary", ""))
+        link = (item_el.findtext("link") or "").strip()
+        summary = _clean_summary(item_el.findtext("description") or "")
+        pub_raw = (item_el.findtext("pubDate") or "").strip()
         date = None
-        for attr in ("published_parsed", "updated_parsed"):
-            val = getattr(entry, attr, None)
-            if val:
-                try:
-                    dt = datetime(*val[:6], tzinfo=timezone.utc)
-                    date = dt.strftime("%d %b %Y")
-                    break
-                except Exception:
-                    pass
+        if pub_raw:
+            try:
+                dt = email.utils.parsedate_to_datetime(pub_raw)
+                date = dt.strftime("%d %b %Y")
+            except Exception:
+                pass
         items.append({
             "title": title,
             "ministry": guess_ministry(title, summary),
@@ -279,6 +307,13 @@ def fetch_with_retries(limit=40, attempts=None, backoff=None):
                 out = items[:limit]
                 for it in out:
                     it["fetched_at"] = fetched_at
+                    it["citation"] = {
+                        "source_name": "Press Information Bureau (pib.gov.in)",
+                        "source_url": it.get("url") or (PRIMARY_URL if source == "rss" else FALLBACK_URL),
+                        "cadence": "hourly",
+                        "fetched_at": fetched_at,
+                        "published_date": it.get("date"),
+                    }
                 DATA_DIR.mkdir(parents=True, exist_ok=True)
                 with open(OUT_PATH, "w", encoding="utf-8") as f:
                     json.dump(out, f, ensure_ascii=False, indent=2)

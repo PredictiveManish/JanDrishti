@@ -1,0 +1,72 @@
+[
+  {
+    "crawler_id": "union_budget_yearly",
+    "crawler_name": "Union Budget Portal Watch",
+    "cadence": "yearly",
+    "summary": "Updated Union Budget Portal Watch (15 records)",
+    "source_name": "Union Budget Portal (indiabudget.gov.in)",
+    "source_url": "https://www.indiabudget.gov.in/",
+    "content_hash": "acf6a8d028b9d37a",
+    "timestamp": "2026-12-26 15:02 UTC"
+  },
+  {
+    "crawler_id": "ministers_quarterly",
+    "crawler_name": "Cabinet & Secretary Roster Check",
+    "cadence": "quarterly",
+    "summary": "Updated Cabinet & Secretary Roster Check (1 records)",
+    "source_name": "PMO & DoPT (pmindia.gov.in)",
+    "source_url": "https://www.pmindia.gov.in/en/council-of-ministers/",
+    "content_hash": "b908bd1ca7335b82",
+    "timestamp": "2026-12-26 15:02 UTC"
+  },
+  {
+    "crawler_id": "datagov",
+    "crawler_name": "Open Government Data (data.gov.in)",
+    "cadence": "monthly",
+    "summary": "Updated Open Government Data (data.gov.in) (5 records)",
+    "source_name": "OGD Platform India (data.gov.in)",
+    "source_url": "https://data.gov.in/",
+    "content_hash": "567fb75247f06062",
+    "timestamp": "2026-12-26 15:02 UTC"
+  },
+  {
+    "crawler_id": "cga",
+    "crawler_name": "CGA Monthly Accounts",
+    "cadence": "monthly",
+    "summary": "Updated CGA Monthly Accounts (15 records)",
+    "source_name": "Controller General of Accounts (cga.nic.in)",
+    "source_url": "https://cga.nic.in/",
+    "content_hash": "ec07432c891152f8",
+    "timestamp": "2026-12-26 15:01 UTC"
+  },
+  {
+    "crawler_id": "cag",
+    "crawler_name": "CAG Audit Reports",
+    "cadence": "weekly",
+    "summary": "Updated CAG Audit Reports (25 records)",
+    "source_name": "Comptroller & Auditor General (cag.gov.in)",
+    "source_url": "https://cag.gov.in/en/audit-report",
+    "content_hash": "39206036eb8e5459",
+    "timestamp": "2026-12-26 15:01 UTC"
+  },
+  {
+    "crawler_id": "parliament",
+    "crawler_name": "Parliament & Bills Tracker",
+    "cadence": "daily",
+    "summary": "Updated Parliament & Bills Tracker (30 records)",
+    "source_name": "PRS Legislative Research (prsindia.org)",
+    "source_url": "https://prsindia.org/billtrack",
+    "content_hash": "fdcad556140b00cc",
+    "timestamp": "2026-12-26 15:01 UTC"
+  },
+  {
+    "crawler_id": "pib",
+    "crawler_name": "PIB Press Releases",
+    "cadence": "hourly",
+    "summary": "Synced 40 PIB press releases via html_listing",
+    "source_name": "Press Information Bureau (pib.gov.in)",
+    "source_url": "https://pib.gov.in/AllRelease.aspx",
+    "content_hash": "5358d89b82d1a616",
+    "timestamp": "2026-12-26 15:01 UTC"
+  }
+]

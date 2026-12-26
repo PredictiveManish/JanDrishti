@@ -1,0 +1,76 @@
+{
+  "source_name": "Union Budget Portal (indiabudget.gov.in)",
+  "source_url": "https://www.indiabudget.gov.in/",
+  "cadence": "yearly",
+  "fetched_at": "2026-12-26 15:02 UTC",
+  "page_hash": "52617056cc089c30",
+  "links": [
+    {
+      "title": "केन्द्रीय बजट Union Budget",
+      "url": "https://www.indiabudget.gov.in/index.php"
+    },
+    {
+      "title": "Budget Highlights (Key Features of Budget)",
+      "url": "https://www.indiabudget.gov.in/doc/bh1.pdf"
+    },
+    {
+      "title": "Finance Minister's Speech -",
+      "url": "https://www.indiabudget.gov.in/#collapse1"
+    },
+    {
+      "title": "Speech",
+      "url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf"
+    },
+    {
+      "title": "Key to Budget Document, 2026",
+      "url": "https://www.indiabudget.gov.in/doc/Key_to_Budget_Document_2026.pdf"
+    },
+    {
+      "title": "Annual Financial Statement (Full)",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/allafs.pdf"
+    },
+    {
+      "title": "Revenue Account - Receipts",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs1.pdf"
+    },
+    {
+      "title": "Revenue Account - Disbursements",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs2.pdf"
+    },
+    {
+      "title": "Capital Account - Receipts",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs3.pdf"
+    },
+    {
+      "title": "Capital Account - Disbursements",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs4.pdf"
+    },
+    {
+      "title": "Statement IA - Disbursements 'Charged' on the Consolidated Fund of India",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs5.pdf"
+    },
+    {
+      "title": "Statement II - Contingency Fund of India - Net",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs6.pdf"
+    },
+    {
+      "title": "Receipts",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs7.pdf"
+    },
+    {
+      "title": "Disbursements",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs8.pdf"
+    },
+    {
+      "title": "Receipts & Expenditure of Union Territories without Legislature",
+      "url": "https://www.indiabudget.gov.in/doc/AFS/afs9.pdf"
+    }
+  ],
+  "citation": {
+    "source_name": "Union Budget Portal (indiabudget.gov.in)",
+    "source_url": "https://www.indiabudget.gov.in/",
+    "cadence": "yearly",
+    "fetched_at": "2026-12-26 15:02 UTC",
+    "published_date": null
+  }
+}
