@@ -1,7 +1,7 @@
 {
-  "last_success": "2026-12-26 15:01 UTC",
-  "last_attempt": "2026-12-26 15:01 UTC",
+  "last_success": "2026-12-26 15:23 UTC",
+  "last_attempt": "2026-12-26 15:23 UTC",
   "last_error": null,
-  "source": "html_listing",
-  "item_count": 40
+  "source": "rss",
+  "item_count": 20
 }
