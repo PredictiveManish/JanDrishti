@@ -180,7 +180,6 @@ def _now():
 
 # ── source 1: RSS ───────────────────────────────────────────────────────────
 def parse_rss(content: bytes):
-<<<<<<< HEAD
     items = []
     if feedparser is not None:
         feed = feedparser.parse(content)
@@ -229,28 +228,6 @@ def parse_rss(content: bytes):
                 date = dt.strftime("%d %b %Y")
             except Exception:
                 pass
-=======
-    if feedparser is None:
-        raise RuntimeError("feedparser is not installed (pip install feedparser)")
-    feed = feedparser.parse(content)
-    items = []
-    for entry in feed.entries:
-        title = getattr(entry, "title", "").strip()
-        if not title:
-            continue
-        link = getattr(entry, "link", "")
-        summary = _clean_summary(getattr(entry, "summary", ""))
-        date = None
-        for attr in ("published_parsed", "updated_parsed"):
-            val = getattr(entry, attr, None)
-            if val:
-                try:
-                    dt = datetime(*val[:6], tzinfo=timezone.utc)
-                    date = dt.strftime("%d %b %Y")
-                    break
-                except Exception:
-                    pass
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
         items.append({
             "title": title,
             "ministry": guess_ministry(title, summary),
@@ -330,7 +307,6 @@ def fetch_with_retries(limit=40, attempts=None, backoff=None):
                 out = items[:limit]
                 for it in out:
                     it["fetched_at"] = fetched_at
-<<<<<<< HEAD
                     it["citation"] = {
                         "source_name": "Press Information Bureau (pib.gov.in)",
                         "source_url": it.get("url") or (PRIMARY_URL if source == "rss" else FALLBACK_URL),
@@ -338,8 +314,6 @@ def fetch_with_retries(limit=40, attempts=None, backoff=None):
                         "fetched_at": fetched_at,
                         "published_date": it.get("date"),
                     }
-=======
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
                 DATA_DIR.mkdir(parents=True, exist_ok=True)
                 with open(OUT_PATH, "w", encoding="utf-8") as f:
                     json.dump(out, f, ensure_ascii=False, indent=2)

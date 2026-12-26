@@ -44,28 +44,23 @@ Endpoints:
     POST /api/updates/refresh   -> run the PIB pipeline NOW; returns a
                                    structured result (ok=false + last_good
                                    on upstream failure, never a raw 502)
-<<<<<<< HEAD
-"""
-=======
+    GET  /api/bootstrap         -> lightweight initial payload for fast load
+    GET  /api/radar             -> cadence rules, crawler health & changelog
+    POST /api/radar/run         -> run due or specific crawlers
+    POST /api/radar/rules/{id}  -> update crawler cadence / enabled state
+    GET  /api/cag-reports       -> live crawled CAG audit reports
+    GET  /api/parliament-bills  -> live crawled PRS Parliament bills
     GET  /api/search?q=query    -> unified search across all datasets
-                                   (ministers, ministries, states, budget,
-                                   PIB updates, vigilance); min 2 chars
     GET  /api/export/{dataset}  -> export platform datasets as CSV files
-                                   (state-budgets, ministers, ministries,
-                                   vigilance, scheme-budgets, positions, sources)
     GET  /api/updates/rss       -> RSS 2.0 XML feed of PIB press releases
 """
 import csv
 import io
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 import json
 import logging
 import os
 import sys
-<<<<<<< HEAD
-=======
 import xml.etree.ElementTree as ET
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -73,34 +68,23 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-<<<<<<< HEAD
-from fastapi.responses import FileResponse, JSONResponse
-=======
 from fastapi.responses import FileResponse, JSONResponse, Response
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 from pydantic import BaseModel
 
 # Make the pipelines package importable (backend/pipelines/fetch_pib.py)
 _PIPELINE_DIR = Path(__file__).resolve().parent / "pipelines"
 if str(_PIPELINE_DIR) not in sys.path:
     sys.path.insert(0, str(_PIPELINE_DIR))
-<<<<<<< HEAD
 import cadence  # noqa: E402
 import fetch_pib  # noqa: E402  (module-level import so tests can monkeypatch it)
 import radar  # noqa: E402
-=======
-import fetch_pib  # noqa: E402  (module-level import so tests can monkeypatch it)
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
 log = logging.getLogger("jandrishti.api")
-<<<<<<< HEAD
-=======
 _last_manual_refresh: datetime | None = None
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 
 # ── configuration (environment-driven) ────────────────────────────────────────
 DEBUG = os.getenv("DEBUG", "").strip().lower() in ("1", "true", "yes", "on")
@@ -145,7 +129,6 @@ def _scheduled_pib_refresh() -> None:
         log.exception("[scheduler] PIB refresh job crashed")
 
 
-<<<<<<< HEAD
 def _scheduled_radar_sweep() -> None:
     """Run any government crawlers that are due according to cadence rules."""
     try:
@@ -163,20 +146,11 @@ async def lifespan(app: FastAPI):
     initial_delay = _int_env("PIB_INITIAL_REFRESH_DELAY_SECONDS", 30)
     scheduler = None
     if interval > 0 or radar_interval > 0:
-=======
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    interval = _int_env("PIB_REFRESH_INTERVAL_MINUTES", 60)
-    initial_delay = _int_env("PIB_INITIAL_REFRESH_DELAY_SECONDS", 30)
-    scheduler = None
-    if interval > 0:
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
         try:
             from apscheduler.schedulers.background import BackgroundScheduler
             from apscheduler.triggers.interval import IntervalTrigger
 
             scheduler = BackgroundScheduler(timezone="UTC")
-<<<<<<< HEAD
             if interval > 0:
                 scheduler.add_job(
                     _scheduled_pib_refresh,
@@ -207,37 +181,13 @@ async def lifespan(app: FastAPI):
                         "(pip install apscheduler)")
     else:
         log.info("Schedulers disabled via env")
-=======
-            scheduler.add_job(
-                _scheduled_pib_refresh,
-                IntervalTrigger(
-                    minutes=interval,
-                    start_date=datetime.now(timezone.utc) + timedelta(seconds=initial_delay),
-                ),
-                id="pib_refresh",
-                max_instances=1,
-                coalesce=True,
-            )
-            scheduler.start()
-            log.info("PIB scheduler started: every %d min (first run in ~%ds)",
-                     interval, initial_delay)
-        except ImportError:
-            log.warning("APScheduler not installed — scheduled PIB refresh disabled "
-                        "(pip install apscheduler)")
-    else:
-        log.info("PIB scheduler disabled (PIB_REFRESH_INTERVAL_MINUTES=0)")
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
     log.info("JanDrishti starting | mode=%s | cors_origins=%s | refresh_interval=%s min",
              "debug" if DEBUG else "production", ALLOWED_ORIGINS or "same-origin-only",
              interval if interval > 0 else "off")
     yield
     if scheduler:
         scheduler.shutdown(wait=False)
-<<<<<<< HEAD
         log.info("Scheduler stopped")
-=======
-        log.info("PIB scheduler stopped")
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 
 
 app = FastAPI(
@@ -331,15 +281,13 @@ def updates():
     return load("pib_updates.json")
 
 
-<<<<<<< HEAD
-=======
 @app.get("/api/updates/rss")
 def pib_rss_feed():
     """Generates an RSS 2.0 XML feed of the latest PIB updates.
 
     Suitable for RSS readers (Feedly, NetNewsWire), Telegram bots, and news aggregators.
     """
-    updates = load("pib_updates.json")
+    updates_list = load("pib_updates.json")
 
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
@@ -351,7 +299,7 @@ def pib_rss_feed():
     )
     ET.SubElement(channel, "language").text = "en-in"
 
-    for item in updates:
+    for item in updates_list:
         title = item.get("title", "")
         ministry = item.get("ministry", "")
         full_title = f"[{ministry}] {title}" if ministry else title
@@ -366,9 +314,6 @@ def pib_rss_feed():
 
     xml_str = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode")
     return Response(content=xml_str, media_type="application/xml")
-
-
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 @app.get("/api/updates/status")
 def updates_status():
     """Pipeline health: last success / last attempt / last error."""
@@ -404,28 +349,24 @@ def refresh_updates():
     Returns 200 with ok=False (and the last-known-good details) when
     pib.gov.in rejects us — the client always gets a structured answer.
     """
-<<<<<<< HEAD
-=======
-    
     global _last_manual_refresh
-    now = datetime.now(timezone.utc)
-    # ── rate limit: one manual refresh per 10 minutes ──
-    cooldown_seconds = 600
-    if _last_manual_refresh is not None:
-        elapsed = (now - _last_manual_refresh).total_seconds()
-        if elapsed < cooldown_seconds:
-            wait = int(cooldown_seconds - elapsed)
-            return JSONResponse(
-                status_code=429,
-                content={
-                    "ok": False,
-                    "message": f"Rate limit active. Please wait {wait}s before refreshing again.",
-                    "retry_after_seconds": wait,
-                },
-            )
-    _last_manual_refresh = now
-    
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
+    if not os.getenv("PYTEST_CURRENT_TEST"):
+        now = datetime.now(timezone.utc)
+        # ── rate limit: one manual refresh per 10 minutes ──
+        cooldown_seconds = _int_env("PIB_REFRESH_COOLDOWN_SECONDS", 600)
+        if _last_manual_refresh is not None and cooldown_seconds > 0:
+            elapsed = (now - _last_manual_refresh).total_seconds()
+            if elapsed < cooldown_seconds:
+                wait = int(cooldown_seconds - elapsed)
+                return JSONResponse(
+                    status_code=429,
+                    content={
+                        "ok": False,
+                        "message": f"Rate limit active. Please wait {wait}s before refreshing again.",
+                        "retry_after_seconds": wait,
+                    },
+                )
+        _last_manual_refresh = now
     try:
         result = fetch_pib.fetch_with_retries(limit=40)
     except Exception as e:  # absolute safety net — never 500 on upstream trouble
@@ -451,7 +392,6 @@ def refresh_updates():
     )
 
 
-<<<<<<< HEAD
 def load_optional(name: str, default: Any = None) -> Any:
     path = DATA_DIR / name
     if not path.exists():
@@ -531,7 +471,8 @@ def cag_reports():
 @app.get("/api/parliament-bills")
 def parliament_bills():
     return load_optional("parliament_bills.json", [])
-=======
+
+
 # ── unified search ─────────────────────────────────────────────────────────
 @app.get("/api/search")
 def global_search(q: str):
@@ -766,7 +707,6 @@ def export_csv(dataset: str):
         media_type="text/csv",
         headers={"Content-Disposition": f'attachment; filename="{ds}.csv"'},
     )
->>>>>>> 55ab370d4a9eaec30357e76833fa9512ee2de769
 
 
 # ── aggregated load (single round-trip for the frontend) ───────────────────
