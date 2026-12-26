@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>JanDrishti — Indian Government Transparency Platform</title>
+<title>JanDrishti — Live Indian Government Transparency &amp; Vigilance Radar</title>
 <script>
 /* Apply saved theme BEFORE first paint to avoid a flash */
 (function () {
@@ -21,106 +21,130 @@
 /* ══ THEME SYSTEM — light default, [data-theme=dark] overrides ══ */
 :root {
   --bg: #faf8f5; --surface: #ffffff; --surface-2: #f5f2ed;
-  --border: rgba(30, 58, 95, 0.12); --border-strong: rgba(30, 58, 95, 0.2);
+  --border: rgba(30, 58, 95, 0.12); --border-strong: rgba(30, 58, 95, 0.22);
   --text: #1a1a2e; --text-dim: #5a6378; --text-light: #8b92a5;
   --navy: #0f2847; --navy-2: #1e3a5f; --navy-3: #2d4a73;
   --gold: #c9a227; --gold-2: #d4a73a; --gold-light: rgba(201, 162, 39, 0.12);
   --red: #b91c1c; --red-light: rgba(185, 28, 28, 0.07);
-  --green: #15803d; --green-light: rgba(21, 128, 61, 0.08);
-  --amber: #b45309; --amber-light: rgba(180, 83, 9, 0.07);
+  --green: #15803d; --green-light: rgba(21, 128, 61, 0.09);
+  --amber: #b45309; --amber-light: rgba(180, 83, 9, 0.08);
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --radius: 8px; --radius-sm: 4px;
   --shadow: 0 1px 3px rgba(15, 40, 71, 0.06), 0 1px 2px rgba(15, 40, 71, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 40, 71, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 40, 71, 0.09);
   --chart-tick: #7a8296;
 }
 [data-theme="dark"] {
   --bg: #0d1520; --surface: #162131; --surface-2: #1c2b3f;
-  --border: rgba(212, 167, 58, 0.15); --border-strong: rgba(212, 167, 58, 0.25);
+  --border: rgba(212, 167, 58, 0.15); --border-strong: rgba(212, 167, 58, 0.28);
   --text: #e8e6e3; --text-dim: #a0aec0; --text-light: #718096;
   --navy: #0a1a2e; --navy-2: #162131; --navy-3: #243956;
   --gold: #d4a73a; --gold-2: #e0b84a; --gold-light: rgba(212, 167, 58, 0.12);
   --red: #ef4444; --red-light: rgba(239, 68, 68, 0.09);
-  --green: #22c55e; --green-light: rgba(34, 197, 94, 0.09);
-  --amber: #f59e0b; --amber-light: rgba(245, 158, 11, 0.09);
-  --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --green: #22c55e; --green-light: rgba(34, 197, 94, 0.1);
+  --amber: #f59e0b; --amber-light: rgba(245, 158, 11, 0.1);
+  --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 6px 18px rgba(0,0,0,0.45);
   --chart-tick: #8a94a8;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; -webkit-font-smoothing: antialiased; transition: background 0.25s, color 0.25s; }
 
 /* ══ NAV ══ */
-.nav { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; background: var(--navy); display: flex; flex-direction: column; z-index: 100; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); }
+.nav { position: fixed; top: 0; left: 0; bottom: 0; width: 248px; background: var(--navy); display: flex; flex-direction: column; z-index: 200; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); transition: transform 0.25s ease; }
 [data-theme="dark"] .nav { background: #0a1420; }
-.nav-brand { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.nav-brand { padding: 22px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
 .nav-brand h1 { font-family: var(--font-serif); font-size: 26px; color: var(--gold); line-height: 1.1; letter-spacing: -0.5px; }
-.nav-brand .tagline { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
-.nav-links { padding: 12px 0 6px; flex: 1; }
-.nav-links a { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; transition: all 0.15s; border-left: 3px solid transparent; }
-.nav-links a:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.04); }
-.nav-links a.active { color: var(--gold); border-left-color: var(--gold); background: rgba(212,167,58,0.06); }
-.nav-links a .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); flex-shrink: 0; }
-.nav-links a.active .dot { background: var(--gold); }
+.nav-brand .tagline { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 5px; letter-spacing: 1px; text-transform: uppercase; }
+.nav-links { padding: 10px 0 6px; flex: 1; }
+.nav-links a { display: flex; align-items: center; gap: 10px; padding: 8.5px 20px; font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.6); text-decoration: none; transition: all 0.15s; border-left: 3px solid transparent; }
+.nav-links a:hover { color: rgba(255,255,255,0.95); background: rgba(255,255,255,0.04); }
+.nav-links a.active { color: var(--gold); border-left-color: var(--gold); background: rgba(212,167,58,0.08); }
+.nav-links a .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); flex-shrink: 0; }
+.nav-links a.active .dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.nav-links a .live-badge { margin-left: auto; font-family: var(--font-mono); font-size: 9px; padding: 1px 6px; border-radius: 10px; background: rgba(34,197,94,0.18); color: #4ade80; text-transform: uppercase; letter-spacing: 0.5px; }
 .theme-row { padding: 10px 20px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 10px; }
-.theme-btn { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 6px 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.5px; cursor: pointer; transition: all 0.15s; width: 100%; justify-content: center; }
+.theme-btn { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 6px 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.5px; cursor: pointer; transition: all 0.15s; width: 100%; justify-content: center; }
 .theme-btn:hover { border-color: var(--gold); color: var(--gold); }
 .theme-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-.nav-footer { padding: 14px 20px; font-size: 10.5px; color: rgba(255,255,255,0.3); font-family: var(--font-mono); border-top: 1px solid rgba(255,255,255,0.06); line-height: 1.5; }
+.nav-footer { padding: 12px 20px; font-size: 10.5px; color: rgba(255,255,255,0.35); font-family: var(--font-mono); border-top: 1px solid rgba(255,255,255,0.06); line-height: 1.5; }
+.nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 150; }
+.nav-backdrop.open { display: block; }
+
+/* ══ TOPBAR ══ */
+.topbar { position: sticky; top: 0; z-index: 120; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 32px; display: flex; align-items: center; gap: 14px; backdrop-filter: blur(8px); }
+.menu-toggle { display: none; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); border-radius: 6px; padding: 6px 9px; cursor: pointer; font-size: 16px; line-height: 1; }
+.cmd-trigger { flex: 1; max-width: 440px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 7px 12px; color: var(--text-dim); font-size: 13px; cursor: pointer; transition: border-color 0.15s; }
+.cmd-trigger:hover { border-color: var(--gold); color: var(--text); }
+.cmd-trigger kbd { font-family: var(--font-mono); font-size: 10px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 6px; color: var(--text-dim); }
+.radar-pill { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; padding: 5px 12px; border-radius: 20px; background: var(--green-light); color: var(--green); border: 1px solid rgba(21,128,61,0.22); cursor: pointer; text-decoration: none; transition: transform 0.15s; }
+.radar-pill:hover { transform: translateY(-1px); }
+.radar-pill .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* ══ MAIN ══ */
-.main { margin-left: 240px; min-height: 100vh; }
-.section { display: none; padding: 32px 40px; max-width: 1240px; }
-.section.active { display: block; animation: fadeIn 0.3s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.main { margin-left: 248px; min-height: 100vh; }
+.section { display: none; padding: 28px 36px; max-width: 1260px; }
+.section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ══ LOADING / ERROR ══ */
-#loader { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; transition: opacity 0.3s; }
+#loader { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; transition: opacity 0.25s; }
 #loader.hidden { opacity: 0; pointer-events: none; }
-#loader .spin { width: 36px; height: 36px; border: 3px solid var(--border-strong); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
+#loader .spin { width: 34px; height: 34px; border: 3px solid var(--border-strong); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 14px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #loader p { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
-#backendError { display: none; margin: 24px 40px; max-width: 680px; background: var(--red-light); border: 1px solid var(--red); border-radius: var(--radius); padding: 18px 22px; }
+#backendError { display: none; margin: 24px 36px; max-width: 680px; background: var(--red-light); border: 1px solid var(--red); border-radius: var(--radius); padding: 18px 22px; }
 #backendError h3 { font-family: var(--font-serif); font-size: 20px; color: var(--red); margin-bottom: 8px; }
 #backendError p { font-size: 13.5px; color: var(--text-dim); }
 #backendError code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; }
 
 /* ══ HERO ══ */
-.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 50%, var(--navy-3) 100%); color: #fff; padding: 40px; border-radius: var(--radius); margin-bottom: 32px; position: relative; overflow: hidden; }
-.hero::before { content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(212,167,58,0.08) 0%, transparent 70%); border-radius: 50%; }
-.hero h2 { font-family: var(--font-serif); font-size: 38px; font-weight: 400; line-height: 1.1; margin-bottom: 12px; position: relative; }
-.hero p { font-size: 15px; color: rgba(255,255,255,0.65); max-width: 640px; position: relative; }
-.hero .as-of { font-family: var(--font-mono); font-size: 10.5px; color: rgba(255,255,255,0.35); margin-top: 14px; position: relative; }
+.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, var(--navy-3) 100%); color: #fff; padding: 32px 36px; border-radius: var(--radius); margin-bottom: 26px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(212,167,58,0.12) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+.hero h2 { font-family: var(--font-serif); font-size: 34px; font-weight: 400; line-height: 1.1; margin-bottom: 10px; position: relative; }
+.hero p { font-size: 14.5px; color: rgba(255,255,255,0.72); max-width: 680px; position: relative; }
+.hero .as-of { font-family: var(--font-mono); font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 12px; position: relative; }
 [data-theme="dark"] .hero { background: linear-gradient(135deg, #0a1420 0%, #12223a 60%, #1a2f4d 100%); }
 
 /* ══ KPI ══ */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
-.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s, background 0.25s; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s, background 0.25s; }
 .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.kpi-card .label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 8px; }
-.kpi-card .value { font-family: var(--font-serif); font-size: 30px; color: var(--navy-2); line-height: 1; }
+.kpi-card .label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 6px; }
+.kpi-card .value { font-family: var(--font-serif); font-size: 29px; color: var(--navy-2); line-height: 1.05; }
 [data-theme="dark"] .kpi-card .value { color: #9fc1e8; }
 .kpi-card .sub { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
 .kpi-card.accent .value { color: var(--gold) !important; }
 
-.sec-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.sec-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .sec-heading .num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--gold); background: var(--gold-light); padding: 4px 10px; border-radius: 20px; }
-.sec-heading h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--text); }
+.sec-heading h3 { font-family: var(--font-serif); font-size: 25px; font-weight: 400; color: var(--text); }
 .sec-heading .count { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); margin-left: auto; }
 
+/* ══ CITATION PILLS & ACTIONS ══ */
+.cite-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+.cite-pill { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10.5px; padding: 3px 9px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--gold); text-decoration: none; transition: all 0.15s; }
+.cite-pill:hover { border-color: var(--gold); background: var(--gold-light); }
+.action-btn { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; padding: 5px 12px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-dim); cursor: pointer; transition: all 0.15s; }
+.action-btn:hover { border-color: var(--gold); color: var(--gold); }
+.action-btn.primary { background: var(--navy-2); color: #fff; border-color: var(--navy-3); }
+.action-btn.primary:hover { background: var(--navy-3); }
+.action-btn:disabled { opacity: 0.5; cursor: wait; }
+
 /* ══ TABLES ══ */
-.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 24px; }
-.table-controls { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); margin-bottom: 24px; }
+.table-controls { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .search-input { flex: 1; min-width: 200px; padding: 8px 12px; font-family: var(--font-body); font-size: 13px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); outline: none; }
 .search-input:focus { border-color: var(--gold); }
-.filter-btn { padding: 6px 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; color: var(--text-dim); cursor: pointer; }
+.filter-btn { padding: 6px 13px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; color: var(--text-dim); cursor: pointer; }
 .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
 .filter-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
 table { width: 100%; border-collapse: collapse; }
 thead { position: sticky; top: 0; background: var(--surface-2); }
-th { text-align: left; padding: 10px 16px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); border-bottom: 1px solid var(--border); white-space: nowrap; }
-td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { text-align: left; padding: 10px 14px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: var(--surface-2); }
 td.mono { font-family: var(--font-mono); font-size: 12px; }
@@ -131,30 +155,30 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .role-mos { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border-strong); }
 
 /* ══ STATE CARDS ══ */
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 24px; }
-.state-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, background 0.25s; cursor: pointer; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.state-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; }
 .state-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.state-card .header { padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.state-card .header { padding: 15px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
 .state-card .header h4 { font-family: var(--font-serif); font-size: 20px; color: var(--navy-2); }
 [data-theme="dark"] .state-card .header h4 { color: #9fc1e8; }
 .state-card .header .party { font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-top: 4px; }
-.state-card .body { padding: 16px 20px; }
-.state-card .body .row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.state-card .body { padding: 14px 18px; }
+.state-card .body .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .state-card .body .row:last-child { border-bottom: none; }
 .state-card .body .row .key { color: var(--text-dim); font-size: 12px; flex-shrink: 0; }
 .state-card .body .row .val { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
-.state-card .ministers { padding: 12px 20px; border-top: 1px solid var(--border); display: none; }
+.state-card .ministers { padding: 12px 18px; border-top: 1px solid var(--border); display: none; }
 .state-card.expanded .ministers { display: block; }
 .state-card .ministers h5 { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 8px; }
 .state-card .minister-item { font-size: 12px; padding: 4px 0; display: flex; gap: 8px; }
 .state-card .minister-item .name { font-weight: 500; min-width: 140px; }
 .state-card .minister-item .portfolio { color: var(--text-dim); }
-.expand-btn { font-family: var(--font-mono); font-size: 11px; color: var(--gold); background: none; border: none; cursor: pointer; padding: 8px 20px 12px; width: 100%; text-align: left; }
+.expand-btn { font-family: var(--font-mono); font-size: 11px; color: var(--gold); background: none; border: none; cursor: pointer; padding: 8px 18px 12px; width: 100%; text-align: left; }
 
 /* ══ CHARTS ══ */
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
 .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
-.chart-card h4 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 16px; color: var(--navy-2); }
+.chart-card h4 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 14px; color: var(--navy-2); }
 [data-theme="dark"] .chart-card h4 { color: #9fc1e8; }
 .chart-container { position: relative; height: 320px; }
 
@@ -164,11 +188,21 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .vig-item.high { border-left-color: var(--red); background: var(--red-light); }
 .vig-item.medium { border-left-color: var(--amber); background: var(--amber-light); }
 .vig-item.low { border-left-color: var(--text-light); }
-.vig-item .vig-cat { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; background: var(--surface-2); color: var(--text-dim); display: inline-block; margin-bottom: 6px; }
+.vig-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.vig-item .vig-cat { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; background: var(--surface-2); color: var(--text-dim); display: inline-block; }
 .vig-item.high .vig-cat { background: rgba(185,28,28,0.12); color: var(--red); }
 .vig-item.medium .vig-cat { background: rgba(180,83,9,0.12); color: var(--amber); }
 .vig-item h4 { font-family: var(--font-serif); font-size: 18px; color: var(--text); }
 .vig-item p { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+/* ══ RADAR & CADENCE ══ */
+.cadence-select { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 4px; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); cursor: pointer; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.status-ok { background: var(--green); }
+.status-err { background: var(--red); }
+.status-idle { background: var(--amber); }
+.changelog-list { display: grid; gap: 10px; margin-bottom: 24px; }
+.changelog-item { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
 
 .ds-api { color: var(--green); font-weight: 600; }
 .ds-no-api { color: var(--text-light); }
@@ -190,10 +224,10 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .arch-card li:last-child { border-bottom: none; }
 .arch-card li .src { font-weight: 500; color: var(--text); }
 .arch-card li .cad { font-family: var(--font-mono); font-size: 11px; color: var(--gold); flex-shrink: 0; }
-.freq { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.freq { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; }
 .freq-hourly, .freq-daily { background: var(--green-light); color: var(--green); }
-.freq-monthly { background: var(--amber-light); color: var(--amber); }
-.freq-annual { background: var(--surface-2); color: var(--text-dim); }
+.freq-weekly, .freq-monthly { background: var(--amber-light); color: var(--amber); }
+.freq-quarterly, .freq-yearly, .freq-annual { background: var(--surface-2); color: var(--text-dim); }
 
 /* ══ PIB FEED ══ */
 .pib-feed { display: grid; gap: 10px; margin-bottom: 24px; }
@@ -205,37 +239,47 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .pib-item p { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
 .pib-item a { font-family: var(--font-mono); font-size: 11px; color: var(--gold); text-decoration: none; }
 .pib-item a:hover { text-decoration: underline; }
-/* ── in-content external links (all open in a new tab) ── */
 .state-card .val a, td a.ext-link, .site-footer a, .pib-item h4 a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold); }
 .state-card .val a:hover, td a.ext-link:hover, .site-footer a:hover, .pib-item h4 a:hover { border-bottom-style: solid; }
 td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
-/* ── deployment cards: prose + command blocks ── */
 .arch-card p { font-size: 12.5px; color: var(--text-dim); margin: 8px 0 0; line-height: 1.55; }
 .arch-card pre { font-family: var(--font-mono); font-size: 11px; color: var(--gold); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin: 10px 0 0; overflow-x: auto; line-height: 1.7; white-space: pre; }
-/* ── site footer ── */
-.site-footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 30px 40px 36px; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-light); letter-spacing: 0.8px; line-height: 2.1; }
+.site-footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 36px 34px; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-light); letter-spacing: 0.8px; line-height: 2.1; }
 .site-footer .brand { font-size: 10px; opacity: 0.75; }
 .site-footer a { font-weight: 600; }
 .refresh-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; background: var(--navy-2); color: #fff; border: 1px solid var(--navy-3); border-radius: 20px; padding: 8px 18px; cursor: pointer; transition: all 0.15s; }
 .refresh-btn:hover { background: var(--navy-3); }
 .refresh-btn:disabled { opacity: 0.5; cursor: wait; }
 .refresh-btn svg { width: 13px; height: 13px; }
-.util-bar { background: var(--surface-2); border-radius: 4px; height: 8px; width: 120px; overflow: hidden; display: inline-block; vertical-align: middle; border: 1px solid var(--border); }
+.util-bar { background: var(--surface-2); border-radius: 4px; height: 8px; width: 110px; overflow: hidden; display: inline-block; vertical-align: middle; border: 1px solid var(--border); }
 .util-bar .fill { height: 100%; border-radius: 4px; }
+
+/* ══ COMMAND PALETTE MODAL ══ */
+.cmd-modal { display: none; position: fixed; inset: 0; background: rgba(10, 20, 32, 0.65); z-index: 500; align-items: flex-start; justify-content: center; padding-top: 10vh; backdrop-filter: blur(4px); }
+.cmd-modal.open { display: flex; }
+.cmd-box { width: 92%; max-width: 640px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); overflow: hidden; }
+.cmd-input-row { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.cmd-input-row input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; font-family: var(--font-body); }
+.cmd-results { max-height: 55vh; overflow-y: auto; padding: 8px; }
+.cmd-item { padding: 10px 12px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cmd-item:hover { background: var(--surface-2); }
+.cmd-item .cmd-title { font-weight: 500; font-size: 13.5px; color: var(--text); }
+.cmd-item .cmd-sub { font-size: 12px; color: var(--text-dim); }
+.cmd-item .cmd-type { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; background: var(--gold-light); color: var(--gold); flex-shrink: 0; }
 
 /* ══ RESPONSIVE ══ */
 @media (max-width: 900px) {
-  .nav { width: 60px; }
-  .nav-brand h1, .nav-brand .tagline, .nav-links a span, .nav-footer { display: none; }
-  .theme-row { padding: 10px 8px; }
-  .theme-btn span { display: none; }
-  .theme-btn { padding: 8px; }
-  .main { margin-left: 60px; }
-  .section { padding: 20px; }
-  .hero { padding: 28px 20px; }
+  .nav { transform: translateX(-100%); }
+  .nav.open { transform: translateX(0); }
+  .menu-toggle { display: inline-flex; }
+  .topbar { padding: 10px 16px; }
+  .main { margin-left: 0; }
+  .section { padding: 18px 16px; }
+  .hero { padding: 24px 20px; }
   .hero h2 { font-size: 26px; }
   .chart-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .radar-pill .hide-sm { display: none; }
 }
 .text-dim { color: var(--text-dim); } .text-sm { font-size: 13px; } .mt-24 { margin-top: 24px; } .mt-16 { margin-top: 16px; }
 </style>
@@ -244,34 +288,37 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
 
 <div id="loader">
   <div class="spin"></div>
-  <p>Loading JanDrishti data from the API…</p>
+  <p>Loading JanDrishti Live Radar…</p>
 </div>
 
 <div id="backendError">
   <h3>Backend not reachable</h3>
   <p>The page loaded, but it couldn't fetch data from the JanDrishti API. Start the backend first, then reload:</p>
-  <p style="margin-top:8px;"><code>cd backend && uvicorn main:app --reload</code></p>
+  <p style="margin-top:8px;"><code>cd backend &amp;&amp; uvicorn main:app --reload</code></p>
   <p style="margin-top:8px;">Then open <code>http://localhost:8000</code> (not the file directly).</p>
 </div>
 
+<div class="nav-backdrop" id="navBackdrop"></div>
+
 <!-- Navigation -->
-<nav class="nav">
+<nav class="nav" id="sidebar">
   <div class="nav-brand">
     <h1>JanDrishti</h1>
-    <div class="tagline">Govt Transparency</div>
+    <div class="tagline">Live Vigilance &amp; Radar</div>
   </div>
   <div class="nav-links">
-    <a href="#" data-section="dashboard" class="active"><span class="dot"></span> <span>Dashboard</span></a>
-    <a href="#" data-section="central"><span class="dot"></span> <span>Central Govt</span></a>
-    <a href="#" data-section="states"><span class="dot"></span> <span>States</span></a>
-    <a href="#" data-section="uts"><span class="dot"></span> <span>UTs</span></a>
-    <a href="#" data-section="budget"><span class="dot"></span> <span>Union Budget</span></a>
-    <a href="#" data-section="statebudgets"><span class="dot"></span> <span>State Budgets</span></a>
-    <a href="#" data-section="expenditure"><span class="dot"></span> <span>Expenditure</span></a>
-    <a href="#" data-section="vigilance"><span class="dot"></span> <span>Vigilance</span></a>
-    <a href="#" data-section="updates"><span class="dot"></span> <span>Latest Updates</span></a>
-    <a href="#" data-section="sources"><span class="dot"></span> <span>Data Sources</span></a>
-    <a href="#" data-section="architecture"><span class="dot"></span> <span>Architecture & Deploy</span></a>
+    <a href="#dashboard" data-section="dashboard" class="active"><span class="dot"></span> <span>Dashboard</span></a>
+    <a href="#radar" data-section="radar"><span class="dot"></span> <span>Live Radar &amp; Rules</span> <span class="live-badge">Auto</span></a>
+    <a href="#vigilance" data-section="vigilance"><span class="dot"></span> <span>Vigilance</span></a>
+    <a href="#updates" data-section="updates"><span class="dot"></span> <span>PIB Live Feed</span></a>
+    <a href="#central" data-section="central"><span class="dot"></span> <span>Central Govt</span></a>
+    <a href="#states" data-section="states"><span class="dot"></span> <span>States</span></a>
+    <a href="#uts" data-section="uts"><span class="dot"></span> <span>UTs</span></a>
+    <a href="#budget" data-section="budget"><span class="dot"></span> <span>Union Budget</span></a>
+    <a href="#statebudgets" data-section="statebudgets"><span class="dot"></span> <span>State Budgets</span></a>
+    <a href="#expenditure" data-section="expenditure"><span class="dot"></span> <span>Expenditure</span></a>
+    <a href="#sources" data-section="sources"><span class="dot"></span> <span>Data Sources</span></a>
+    <a href="#architecture" data-section="architecture"><span class="dot"></span> <span>Architecture</span></a>
   </div>
   <div class="theme-row">
     <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light mode">
@@ -280,44 +327,135 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
       <span id="themeLabel">Dark mode</span>
     </button>
   </div>
-  <div class="nav-footer">
-    Data as of 11 Sep 2026<br>
+  <div class="nav-footer" id="navFooter">
+    Incremental lazy-load<br>
     52 ministries · 28 states · 8 UTs
   </div>
 </nav>
 
 <div class="main">
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <button class="cmd-trigger" id="cmdTrigger">
+      <span>Search ministries, flags, bills, states…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <a href="#radar" class="radar-pill" id="radarStatusPill" data-section="radar">
+      <span class="pulse"></span>
+      <span id="radarPillText">Radar Active</span>
+    </a>
+  </header>
 
 <section class="section active" id="dashboard">
   <div class="hero">
     <h2>JanDrishti</h2>
-    <p>A transparency platform tracking every department of the Central Government and all 28 States & 8 Union Territories — leadership, budgets, actual spending, schemes, audit findings, and what taxpayers need to watch. Data is served live by the JanDrishti API.</p>
-    <div class="as-of">DATA AS OF 11 SEPTEMBER 2026 · SOURCED FROM pmindia.gov.in, indiabudget.gov.in, cag.gov.in, cga.nic.in, sansad.in, pib.gov.in, DoPT, RBI, PRS, ECI/ADR</div>
+    <p>An automated government transparency &amp; vigilance radar for India — tracking every Union ministry, all 28 states &amp; 8 UTs, budgets, actual spending, CAG audit findings, and live official portals with full primary-source citations.</p>
+    <div class="as-of" id="dashAsOf">LOADING METADATA…</div>
   </div>
   <div class="kpi-grid" id="dashKpis"></div>
   <div class="callout">
-    <div class="label">What This Platform Covers</div>
-    <p>Every ministry with its departments, ministers and secretaries · every state and UT with its cabinet · Union Budget 2025-26 allocations and BE→RE revision trails · state budgets for all 28 states · actual expenditure vs budget for FY2024-25 and FY2025-26 · scheme-wise utilisation · CAG audit findings · 15 taxpayer vigilance red flags · a live PIB press-release feed · and the complete architecture for keeping it current.</p>
+    <div class="label">How JanDrishti Works</div>
+    <p>Sections load incrementally on demand (zero heavy reloads). Automated crawlers monitor official government portals on configurable <strong>hourly, daily, weekly, monthly, quarterly, and yearly</strong> cadence rules, recording SHA-256 content diffs and clickable primary-source citations on every record.</p>
   </div>
-  <div class="sec-heading"><span class="num">01</span><h3>How Your Tax Money Is Spent</h3></div>
+  <div class="sec-heading"><span class="num">01</span><h3>How Your Tax Money Is Spent</h3><div class="cite-row" style="margin-top:0;margin-left:auto;"><a class="cite-pill" href="https://www.indiabudget.gov.in/" target="_blank" rel="noopener">indiabudget.gov.in ↗</a></div></div>
   <div class="chart-grid">
     <div class="chart-card"><h4>Top 12 Ministries by Allocation (₹ crore, 2025-26 BE)</h4><div class="chart-container"><canvas id="ministryChart"></canvas></div></div>
     <div class="chart-card"><h4>Expenditure Composition (₹ lakh crore)</h4><div class="chart-container"><canvas id="compositionChart"></canvas></div></div>
   </div>
   <div class="sec-heading mt-24"><span class="num">02</span><h3>Major Scheme Allocations — Watch the BE→RE Gap</h3><span class="count">14 flagship schemes</span></div>
-  <div class="chart-card"><div class="chart-container" style="height:400px;"><canvas id="schemeChart"></canvas></div></div>
+  <div class="chart-card"><div class="chart-container" style="height:380px;"><canvas id="schemeChart"></canvas></div></div>
   <div class="sec-heading mt-24"><span class="num">03</span><h3>State Budgets at a Glance (2025-26 BE)</h3><span class="count">28 states · ~₹68 lakh crore combined</span></div>
-  <div class="chart-card"><div class="chart-container" style="height:500px;"><canvas id="stateBudgetChart"></canvas></div></div>
+  <div class="chart-card"><div class="chart-container" style="height:480px;"><canvas id="stateBudgetChart"></canvas></div></div>
+</section>
+
+<section class="section" id="radar">
+  <div class="hero" style="padding:28px 36px;">
+    <h2>Live Government Radar &amp; Cadence Rules</h2>
+    <p>Deterministic, non-AI crawlers that monitor official Indian government portals on automated schedules — detecting changes via content hashing, preserving last-known-good data on 403s, and attaching primary citations to every record.</p>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="refresh-btn" id="runDueRadarBtn"><span>Run Due Crawlers Now</span></button>
+      <button class="action-btn" id="forceRadarBtn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">Force Full Sweep</button>
+    </div>
+  </div>
+  <div class="kpi-grid" id="radarKpis"></div>
+
+  <div class="sec-heading"><span class="num">01</span><h3>Crawler Schedule &amp; Cadence Rules</h3><span class="count">Adjust frequency per source</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source / Crawler</th><th>Cadence Rule</th><th>Status</th><th>Last Success</th><th>Next Due</th><th>Citation</th><th>Action</th></tr></thead>
+      <tbody id="radarRulesBody"></tbody>
+    </table>
+  </div>
+
+  <div class="sec-heading mt-24"><span class="num">02</span><h3>Live Change Log (Detected Updates)</h3><span class="count">SHA-256 content-diff history</span></div>
+  <div class="changelog-list" id="radarChangelog"></div>
+
+  <div class="sec-heading mt-24"><span class="num">03</span><h3>Live Crawled: CAG Audit Reports</h3><span class="count" id="cagLiveCount">0 reports</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Audit Report</th><th>Report No.</th><th>Scope</th><th>Citation</th></tr></thead>
+      <tbody id="cagLiveBody"></tbody>
+    </table>
+  </div>
+
+  <div class="sec-heading mt-24"><span class="num">04</span><h3>Live Crawled: Parliament Bills (PRS)</h3><span class="count" id="billsLiveCount">0 bills</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bill Title</th><th>Status</th><th>Citation</th></tr></thead>
+      <tbody id="billsLiveBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="vigilance">
+  <div class="hero" style="padding:28px 36px;">
+    <h2>Taxpayer Vigilance</h2>
+    <p>Red flags, transparency gaps, audit findings, and systemic issues — every item carries clickable primary-source citations and a one-click Copy Brief button so citizens and researchers can raise their voice with verified proof.</p>
+  </div>
+  <div class="table-controls" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;">
+    <input type="text" class="search-input" id="vigilanceSearch" placeholder="Filter red flags by keyword, scheme, or category...">
+    <button class="filter-btn active" data-vig-filter="all">All</button>
+    <button class="filter-btn" data-vig-filter="high">High</button>
+    <button class="filter-btn" data-vig-filter="medium">Medium</button>
+    <button class="filter-btn" data-vig-filter="low">Low</button>
+    <button class="action-btn" id="exportVigilanceCsv">Export CSV</button>
+  </div>
+  <div class="vigilance-grid" id="vigilanceGrid"></div>
+  <div class="callout mt-24">
+    <div class="label">The RTI Landscape</div>
+    <p>In 2024-25, 13.81 lakh RTI applications were replied to (3% rejection rate). 2,80,353 applications were transferred between authorities. 73,791 first appeals were pending. Yet there is no public bulk database of RTI requests and responses.</p>
+    <div class="cite-row"><a class="cite-pill" href="https://rtionline.gov.in/" target="_blank" rel="noopener">rtionline.gov.in ↗</a><a class="cite-pill" href="https://cic.gov.in/" target="_blank" rel="noopener">cic.gov.in ↗</a></div>
+  </div>
+</section>
+
+<section class="section" id="updates">
+  <div class="hero" style="padding:28px 36px;">
+    <h2>Latest Updates — Live PIB Feed</h2>
+    <p>Press releases from the Press Information Bureau, auto-tagged by ministry and paired with direct PIB citations.</p>
+    <div class="as-of" id="pibMeta"></div>
+    <div style="margin-top:16px; position:relative;">
+      <button class="refresh-btn" id="refreshPib">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span>Fetch latest releases now</span>
+      </button>
+    </div>
+  </div>
+  <div class="pib-feed" id="pibFeed"></div>
+  <div class="callout" id="pibEmpty" style="display:none;">
+    <div class="label">Feed Not Yet Populated</div>
+    <p>Click "Fetch latest releases now" above, or run <code>python3 pipelines/fetch_pib.py</code> in the backend directory.</p>
+  </div>
 </section>
 
 <section class="section" id="central">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>Central Government</h2>
     <p>Constitutional positions, the full Council of Ministers, and all 52 Union Ministries with their departments, ministers, and secretaries.</p>
+    <div class="cite-row"><a class="cite-pill" href="https://www.pmindia.gov.in/en/council-of-ministers/" target="_blank" rel="noopener">pmindia.gov.in ↗</a><a class="cite-pill" href="https://dopt.gov.in/" target="_blank" rel="noopener">dopt.gov.in ↗</a></div>
   </div>
   <div class="sec-heading"><span class="num">01</span><h3>Constitutional Positions</h3><span class="count">19 positions</span></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Office</th><th>Holder</th><th>Since</th><th>Notes</th><th>Verification</th></tr></thead>
+    <thead><tr><th>Office</th><th>Holder</th><th>Since</th><th>Notes</th><th>Source &amp; Status</th></tr></thead>
     <tbody id="constitutionalBody"></tbody>
   </table></div>
   <div class="sec-heading mt-24"><span class="num">02</span><h3>Council of Ministers</h3><span class="count">PM + 30 Cabinet + 5 MoS(IC) + 35 MoS</span></div>
@@ -334,7 +472,7 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
       <tbody id="ministersBody"></tbody>
     </table>
   </div>
-  <div class="sec-heading mt-24"><span class="num">03</span><h3>Union Ministries & Departments</h3><span class="count">52 ministries</span></div>
+  <div class="sec-heading mt-24"><span class="num">03</span><h3>Union Ministries &amp; Departments</h3><span class="count">52 ministries</span></div>
   <div class="table-wrap">
     <div class="table-controls"><input type="text" class="search-input" id="ministrySearch" placeholder="Search ministries, departments, or secretaries..."></div>
     <table>
@@ -345,52 +483,49 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
 </section>
 
 <section class="section" id="states">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>States of India</h2>
-    <p>All 28 states with Chief Ministers, Governors, Chief Secretaries, and councils of ministers with portfolios. Five states changed governments in 2026 — click any card to expand its cabinet.</p>
+    <p>All 28 states with Chief Ministers, Governors, Chief Secretaries, and councils of ministers. Click any card to expand its cabinet.</p>
   </div>
-  <div class="table-controls" style="margin-bottom:20px; max-width:420px; background:var(--surface); border-radius:8px;">
+  <div class="table-controls" style="margin-bottom:20px; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
     <input type="text" class="search-input" id="stateSearch" placeholder="Search states or CMs...">
   </div>
   <div class="cards-grid" id="statesGrid"></div>
 </section>
 
 <section class="section" id="uts">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>Union Territories</h2>
-    <p>8 Union Territories. Delhi, Jammu & Kashmir, and Puducherry have elected legislatures; the rest are centrally administered.</p>
+    <p>8 Union Territories. Delhi, Jammu &amp; Kashmir, and Puducherry have elected legislatures; the rest are centrally administered.</p>
   </div>
   <div class="cards-grid" id="utsGrid"></div>
 </section>
 
 <section class="section" id="budget">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>Union Budget 2025-26</h2>
     <p>Ministry-wise allocations, major scheme tracking with BE→RE→next-BE trails, and the key numbers every taxpayer should know.</p>
+    <div class="cite-row"><a class="cite-pill" href="https://www.indiabudget.gov.in/" target="_blank" rel="noopener">indiabudget.gov.in ↗</a><a class="cite-pill" href="https://openbudgetsindia.org/" target="_blank" rel="noopener">openbudgetsindia.org ↗</a></div>
   </div>
-  <div class="sec-heading"><span class="num">01</span><h3>Ministry-wise Allocations</h3><span class="count">Top 12 (excl. Finance)</span></div>
+  <div class="sec-heading"><span class="num">01</span><h3>Ministry-wise Allocations</h3><button class="action-btn" id="exportBudgetCsv" style="margin-left:auto;">Export CSV</button></div>
   <div class="table-wrap"><table>
     <thead><tr><th>#</th><th>Ministry</th><th class="num">2025-26 BE (₹ cr)</th><th class="num">2024-25 BE (₹ cr)</th><th class="num">YoY Change</th><th class="num">% of Budget</th></tr></thead>
     <tbody id="budgetBody"></tbody>
   </table></div>
   <div class="sec-heading mt-24"><span class="num">02</span><h3>Major Scheme Allocations — BE vs RE vs Next BE</h3><span class="count">14 flagship schemes</span></div>
-  <p class="text-dim text-sm" style="margin-bottom:16px;">Watch the gap between BE (Budget Estimate) and RE (Revised Estimate) — large cuts mean money was allocated but not spent, or reprioritised mid-year.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Scheme</th><th>Ministry</th><th class="num">2024-25 BE</th><th class="num">2024-25 RE</th><th class="num">2025-26 BE</th><th class="num">BE→RE Cut</th></tr></thead>
     <tbody id="schemeBody"></tbody>
   </table></div>
   <div class="sec-heading mt-24"><span class="num">03</span><h3>Taxpayer Quick Facts — Union Budget 2025-26</h3></div>
   <div class="kpi-grid" id="taxpayerKpis"></div>
-  <div class="callout mt-24">
-    <div class="label">The BE → RE → Actuals Problem</div>
-    <p>India's budget has a three-stage churn: BE (announced Feb 1) → RE (next year's budget) → Actuals (audited, 1-2 years later). Always ask: <strong>was the money actually spent, or just allocated?</strong> Example: Jal Jeevan Mission was allocated ₹70,163 crore (BE 2024-25), revised to ₹22,694 crore (RE) — and even then spent only ₹22,612 crore. See the Expenditure section for full actuals.</p>
-  </div>
 </section>
 
 <section class="section" id="statebudgets">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>State Budgets 2025-26</h2>
-    <p>Budget sizes, fiscal deficits, and flagship allocations for all 28 states — combined outlay of roughly ₹68 lakh crore, more than the Union Budget itself. Sourced from RBI State Finances, PRS analyses, and state budget documents.</p>
+    <p>Budget sizes, fiscal deficits, and flagship allocations for all 28 states (~₹68 lakh crore combined).</p>
+    <div class="cite-row"><a class="cite-pill" href="https://data.rbi.org.in/" target="_blank" rel="noopener">RBI State Finances ↗</a><a class="cite-pill" href="https://prsindia.org/" target="_blank" rel="noopener">PRS India ↗</a></div>
   </div>
   <div class="kpi-grid" id="stateBudgetKpis"></div>
   <div class="sec-heading"><span class="num">01</span><h3>All 28 States by Budget Size</h3></div>
@@ -401,16 +536,13 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
       <tbody id="stateBudgetBody"></tbody>
     </table>
   </div>
-  <div class="callout mt-24">
-    <div class="label">Reading State Budgets — Three Caveats</div>
-    <p><strong>1. Conventions differ:</strong> some states quote total expenditure including debt repayment (e.g., Rajasthan's ₹5.37 lakh crore); others quote net disbursement (e.g., Tamil Nadu's ₹4.39 lakh crore) — figures are not perfectly comparable across states. <strong>2. Election timing:</strong> Tamil Nadu, Kerala, West Bengal, Assam and Bihar's 2025-26 budgets came from pre-election governments; their FY2026-27 budgets will reflect the new 2026 governments. <strong>3. Deficits:</strong> 14 states budgeted deficits above 3% of GSDP — the highest are Arunachal Pradesh (8.9%), Sikkim (5.8%), Tripura (4.9%), MP (4.66%) and Mizoram (4.57%); the most conservative are Gujarat and Jharkhand (2.0%), Goa (2.1%) and Haryana (2.67%).</p>
-  </div>
 </section>
 
 <section class="section" id="expenditure">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>Expenditure — What Was Actually Spent</h2>
-    <p>Allocations are promises; this section tracks delivery. Union actuals for FY2024-25 and FY2025-26, the latest monthly CGA accounts (April–July 2026), scheme-wise utilisation, and CAG's audit of where the money really went.</p>
+    <p>Allocations are promises; this section tracks delivery. Union actuals, monthly CGA accounts, scheme-wise utilisation, and CAG's audit.</p>
+    <div class="cite-row"><a class="cite-pill" href="https://cga.nic.in/" target="_blank" rel="noopener">cga.nic.in ↗</a><a class="cite-pill" href="https://cag.gov.in/en/audit-report" target="_blank" rel="noopener">cag.gov.in ↗</a></div>
   </div>
   <div class="sec-heading"><span class="num">01</span><h3>Union Actuals vs Budget</h3></div>
   <div class="table-wrap"><table>
@@ -434,164 +566,72 @@ td a.ext-link { font-family: var(--font-mono); font-size: 11px; }
   <div class="kpi-grid" id="statesActualKpis"></div>
 </section>
 
-<section class="section" id="vigilance">
-  <div class="hero" style="padding:32px 40px;">
-    <h2>Taxpayer Vigilance</h2>
-    <p>15 red flags, transparency gaps, audit findings, and systemic issues. Not opinions — sourced from CAG audit reports, budget documents, CGA accounts, and parliamentary data.</p>
-  </div>
-  <div class="vigilance-grid" id="vigilanceGrid"></div>
-  <div class="callout mt-24">
-    <div class="label">The RTI Landscape</div>
-    <p>In 2024-25, 13.81 lakh RTI applications were replied to (3% rejection rate). 2,80,353 applications were transferred between authorities. 73,791 first appeals were pending. The top 5 ministries receiving RTIs: Corporate Affairs, Finance, Railways, Education, Defence — accounting for 51% of all queries. Yet there is no public bulk database of RTI requests and responses.</p>
-  </div>
-</section>
-
-<section class="section" id="updates">
-  <div class="hero" style="padding:32px 40px;">
-    <h2>Latest Updates — Live PIB Feed</h2>
-    <p>Press releases from the Press Information Bureau, the government's official notification channel. Served by the backend from the pipeline's latest run — use the button below to fetch fresh releases right now.</p>
-    <div class="as-of" id="pibMeta"></div>
-    <div style="margin-top:16px; position:relative;">
-      <button class="refresh-btn" id="refreshPib">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        <span>Fetch latest releases now</span>
-      </button>
-    </div>
-  </div>
-  <div class="pib-feed" id="pibFeed"></div>
-  <div class="callout" id="pibEmpty" style="display:none;">
-    <div class="label">Feed Not Yet Populated</div>
-    <p>Click "Fetch latest releases now" above, or run <code>python3 pipelines/fetch_pib.py</code> in the backend directory, or schedule it hourly via cron.</p>
-  </div>
-</section>
-
 <section class="section" id="sources">
-  <div class="hero" style="padding:32px 40px;">
+  <div class="hero" style="padding:28px 36px;">
     <h2>Data Sources</h2>
-    <p>Every fact on this platform is traceable to an official government source or a verified secondary aggregator. The complete registry of 14 primary sources.</p>
+    <p>Every fact on this platform is traceable to an official government source or a verified secondary aggregator.</p>
   </div>
   <div class="sec-heading"><span class="num">01</span><h3>Source Registry</h3><span class="count">14 sources</span></div>
   <div class="table-wrap"><table>
     <thead><tr><th>Source</th><th>URL</th><th>Format</th><th>API?</th><th>Update Cadence</th><th>Scope</th></tr></thead>
     <tbody id="sourcesBody"></tbody>
   </table></div>
-  <div class="callout mt-24">
-    <div class="label">Key Finding</div>
-    <p>Only <strong>data.gov.in</strong> and <strong>API Setu</strong> offer official, documented APIs at scale. Almost everything else — budget documents, CAG reports, Parliament proceedings, PIB releases — is PDF/HTML/Excel requiring scraping and parsing. A live platform must invest heavily in robust data extraction pipelines.</p>
-  </div>
 </section>
 
 <section class="section" id="architecture">
-  <div class="hero" style="padding:32px 40px;">
-    <h2>Architecture & Deployment</h2>
-    <p>One Python process serves the frontend, the JSON API and the scheduled data pipelines — deployable with Docker or any Procfile platform in minutes. The PIB feed refreshes itself in-process; no external cron is required.</p>
+  <div class="hero" style="padding:28px 36px;">
+    <h2>Architecture &amp; Deployment</h2>
+    <p>One Python process serves the frontend, the JSON API, and the cadence-driven radar scheduler — deployable with Docker or any Procfile platform.</p>
   </div>
-  <div class="sec-heading"><span class="num">01</span><h3>Runtime Architecture</h3></div>
   <div class="arch-grid">
     <div class="arch-card">
       <span class="tier tier-1">Server</span>
       <h4>FastAPI — backend/main.py</h4>
       <ul>
-        <li><span class="src">15 GET /api/* routes</span> <span class="cad">Always on</span></li>
-        <li><span class="src">Serves frontend at /</span> <span class="cad">One process</span></li>
-        <li><span class="src">Pipeline health: /api/updates/status</span> <span class="cad">Live</span></li>
-        <li><span class="src">CORS allowlist via environment</span> <span class="cad">Prod-safe</span></li>
+        <li><span class="src">Incremental /api/* routes</span> <span class="cad">Lazy-loaded</span></li>
+        <li><span class="src">Lightweight /api/bootstrap</span> <span class="cad">Fast paint</span></li>
+        <li><span class="src">Radar API: /api/radar</span> <span class="cad">Live</span></li>
+        <li><span class="src">Full export: /api/all</span> <span class="cad">Research</span></li>
       </ul>
     </div>
     <div class="arch-card">
-      <span class="tier tier-2">Pipeline</span>
-      <h4>PIB fetcher — backend/pipelines/</h4>
+      <span class="tier tier-2">Crawlers</span>
+      <h4>Deterministic Pipelines</h4>
       <ul>
-        <li><span class="src">RSS feed + AllRelease.aspx fallback</span> <span class="cad">2 sources</span></li>
-        <li><span class="src">Retry with exponential backoff</span> <span class="cad">3 attempts</span></li>
-        <li><span class="src">403? Serves last-known-good</span> <span class="cad">Never breaks</span></li>
-        <li><span class="src">Writes data/pib_updates.json</span> <span class="cad">On success</span></li>
+        <li><span class="src">PIB, CAG, PRS, CGA, OGD</span> <span class="cad">No AI needed</span></li>
+        <li><span class="src">SHA-256 content-diff log</span> <span class="cad">Auditable</span></li>
+        <li><span class="src">403? Keeps last-known-good</span> <span class="cad">Resilient</span></li>
+        <li><span class="src">Primary citation on every item</span> <span class="cad">Verifiable</span></li>
       </ul>
     </div>
     <div class="arch-card">
       <span class="tier tier-3">Scheduler</span>
-      <h4>In-process refresh (APScheduler)</h4>
+      <h4>Cadence Rules Engine</h4>
       <ul>
-        <li><span class="src">Runs while the app runs</span> <span class="cad">No cron host</span></li>
-        <li><span class="src">PIB_REFRESH_INTERVAL_MINUTES</span> <span class="cad">Default 60</span></li>
-        <li><span class="src">First run 30s after startup</span> <span class="cad">Configurable</span></li>
-        <li><span class="src">Manual refresh button too</span> <span class="cad">On demand</span></li>
+        <li><span class="src">Hourly / Daily / Weekly</span> <span class="cad">Auto</span></li>
+        <li><span class="src">Monthly / Quarterly / Yearly</span> <span class="cad">Auto</span></li>
+        <li><span class="src">Editable from Radar UI</span> <span class="cad">Persisted</span></li>
+        <li><span class="src">Manual sweep anytime</span> <span class="cad">On demand</span></li>
       </ul>
     </div>
-  </div>
-  <div class="sec-heading mt-24"><span class="num">02</span><h3>Deploy It</h3></div>
-  <div class="arch-grid">
-    <div class="arch-card">
-      <span class="tier tier-1">Docker</span>
-      <h4>Any host with Docker</h4>
-      <p>Two-stage image, runs as non-root (uid 10001), installs requirements.txt and starts uvicorn on $PORT.</p>
-      <pre>docker build -t jandrishti .
-docker run -p 8000:8000 \
-  -e ALLOWED_ORIGINS="https://yourdomain.in" \
-  jandrishti</pre>
-    </div>
-    <div class="arch-card">
-      <span class="tier tier-2">Render / Railway</span>
-      <h4>Procfile platforms (free tier works)</h4>
-      <p>Push this repo to GitHub, create a Web Service, and the included Procfile does the rest. The scheduler runs inside the web instance — one service, no workers, no add-ons.</p>
-      <pre># Procfile (already in the repo)
-web: cd backend && uvicorn main:app \
-  --host 0.0.0.0 --port $PORT</pre>
-    </div>
-    <div class="arch-card">
-      <span class="tier tier-3">VPS / own server</span>
-      <h4>Ubuntu or any Linux box</h4>
-      <p>Python 3.12+, then run behind Nginx or Caddy for automatic HTTPS. ₹400–800/month on a small cloud instance.</p>
-      <pre>pip install -r requirements.txt
-cd backend
-uvicorn main:app --host 0.0.0.0 --port 8000</pre>
-    </div>
-  </div>
-  <div class="sec-heading mt-24"><span class="num">03</span><h3>Runtime Configuration (environment variables)</h3></div>
-  <div class="table-wrap"><table class="cadence-table">
-    <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td class="mono">ALLOWED_ORIGINS</td><td class="mono text-sm">(same-origin)</td><td class="text-sm">Comma-separated CORS allowlist, e.g. https://yourdomain.in — only needed if the frontend is hosted on a different origin</td></tr>
-      <tr><td class="mono">DEBUG</td><td class="mono text-sm">off</td><td class="text-sm">1 = dev mode: CORS allows all origins, verbose logging</td></tr>
-      <tr><td class="mono">HOST / PORT</td><td class="mono text-sm">0.0.0.0 / 8000</td><td class="text-sm">Bind address and port (PaaS platforms inject PORT automatically)</td></tr>
-      <tr><td class="mono">PIB_REFRESH_INTERVAL_MINUTES</td><td class="mono text-sm">60</td><td class="text-sm">Fetch PIB releases every N minutes in-process; 0 disables the scheduler</td></tr>
-      <tr><td class="mono">PIB_INITIAL_REFRESH_DELAY_SECONDS</td><td class="mono text-sm">30</td><td class="text-sm">Delay before the first scheduled fetch after startup</td></tr>
-    </tbody>
-  </table></div>
-<div class="sec-heading mt-24"><span class="num">04</span><h3>Recommended Refresh Cadence (planned pipelines)</h3></div>
-  <div class="table-wrap"><table class="cadence-table">
-    <thead><tr><th>Data Feed</th><th>Mechanism</th><th>Cadence</th></tr></thead>
-    <tbody>
-      <tr><td>PIB releases</td><td>RSS per ministry + release page fetch</td><td><span class="freq freq-hourly">Hourly</span></td></tr>
-      <tr><td>NJDG statistics</td><td>Dashboard scrape</td><td><span class="freq freq-daily">Daily</span></td></tr>
-      <tr><td>Parliament questions/debates</td><td>sansad.in scrape or OpenSansad pipeline</td><td><span class="freq freq-daily">Daily (in session)</span></td></tr>
-      <tr><td>CGA monthly accounts</td><td>Page/PDF watch</td><td><span class="freq freq-monthly">Monthly</span></td></tr>
-      <tr><td>data.gov.in API datasets</td><td>Resource API pull</td><td><span class="freq freq-daily">Per dataset schedule</span></td></tr>
-      <tr><td>RBI data series</td><td>DBIE / WSS</td><td><span class="freq freq-daily">Daily–annual per series</span></td></tr>
-      <tr><td>PRS trackers / Monthly Policy Review</td><td>Site watch + PDF parse</td><td><span class="freq freq-monthly">Weekly–monthly</span></td></tr>
-      <tr><td>Union/State budget documents</td><td>Bulk fetch on budget day</td><td><span class="freq freq-annual">Annual (Feb 1)</span></td></tr>
-      <tr><td>CAG reports</td><td>Listing scrape</td><td><span class="freq freq-monthly">Weekly</span></td></tr>
-      <tr><td>ECI/ADR data</td><td>Scrape per election</td><td><span class="freq freq-annual">Per event</span></td></tr>
-      <tr><td>RTI aggregates</td><td>CIC annual report parse</td><td><span class="freq freq-annual">Annual</span></td></tr>
-      <tr><td>NITI Aayog dashboards</td><td>Scrape</td><td><span class="freq freq-monthly">Monthly (ADP) / Annual (SDG)</span></td></tr>
-    </tbody>
-  </table></div>
-  <div class="sec-heading mt-24"><span class="num">05</span><h3>Top Pipeline Risks</h3></div>
-  <div class="vigilance-grid">
-    <div class="vig-item medium"><span class="vig-cat">Risk</span><h4>PDF is the dominant format</h4><p>Budget documents, CAG reports, and Parliament Q&A are all PDF. Invest early in robust table extraction (Camelot/pdfplumber) + OCR fallback for scanned documents.</p></div>
-    <div class="vig-item medium"><span class="vig-cat">Risk</span><h4>No SLAs or notification mechanisms</h4><p>No government data source offers webhooks or change notifications. The pipeline must poll-and-diff with content hashes, and cache everything aggressively.</p></div>
-    <div class="vig-item low"><span class="vig-cat">Risk</span><h4>Schema drift across years and states</h4><p>Plan/Non-Plan was replaced by CSS/CS/OCE post-2017. Ministry names change. Demand numbers get renumbered. Maintain a canonical ministry/department registry with effective dates.</p></div>
-    <div class="vig-item low"><span class="vig-cat">Risk</span><h4>Undocumented internal APIs can break</h4><p>sansad.in and data.gov.in search endpoints are undocumented and can change without notice. Pin versions where possible and monitor for breakage.</p></div>
-    <div class="vig-item low"><span class="vig-cat">Risk</span><h4>data.gov.in maintenance windows</h4><p>The portal has gone down for multi-week maintenance. Mirror everything you depend on locally.</p></div>
-    <div class="vig-item low"><span class="vig-cat">Risk</span><h4>Citation discipline is essential</h4><p>Always store source URL + document title + access date on every record. Government documents get silently revised — your data must remain auditable.</p></div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="brand">JANDRISHTI · TRANSPARENCY FOR THE REPUBLIC OF INDIA</div>
-  <div>Made by <a href="https://github.com/predictivemanish" target="_blank" rel="noopener">PredictiveManish</a> and <a href="https://www.sarvam.ai" target="_blank" rel="noopener">SarvamAI</a> — India's Fullstack AI Platform</div>
+  <div><a href="/api/all" target="_blank" rel="noopener">Full JSON Snapshot (/api/all)</a> · <a href="/docs" target="_blank" rel="noopener">API Docs (/docs)</a></div>
 </footer>
 
+</div>
+
+<!-- Command Palette Modal -->
+<div class="cmd-modal" id="cmdModal">
+  <div class="cmd-box">
+    <div class="cmd-input-row">
+      <input type="text" id="cmdInput" placeholder="Search ministries, ministers, states, red flags, schemes… (Esc to close)">
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
 </div>
 
 <script>
@@ -601,15 +641,8 @@ function applyThemeLabel() {
   var label = document.getElementById('themeLabel');
   var moon = document.getElementById('iconMoon');
   var sun = document.getElementById('iconSun');
-  if (t === 'dark') {
-    label.textContent = 'Light mode';
-    moon.style.display = 'none';
-    sun.style.display = 'block';
-  } else {
-    label.textContent = 'Dark mode';
-    moon.style.display = 'block';
-    sun.style.display = 'none';
-  }
+  if (t === 'dark') { label.textContent = 'Light mode'; moon.style.display = 'none'; sun.style.display = 'block'; }
+  else { label.textContent = 'Dark mode'; moon.style.display = 'block'; sun.style.display = 'none'; }
 }
 document.getElementById('themeToggle').addEventListener('click', function () {
   var cur = document.documentElement.getAttribute('data-theme');
@@ -617,22 +650,24 @@ document.getElementById('themeToggle').addEventListener('click', function () {
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('jd-theme', next); } catch (e) {}
   applyThemeLabel();
-  renderCharts(); // re-tint chart axes for the new theme
+  renderCharts();
 });
 applyThemeLabel();
 
-// ═══════════════ APP ═══════════════
-var DATA = null;
+// ═══════════════ STATE & CACHE ═══════════════
+var STORE = {}; // in-memory cache per key
 var charts = [];
+var ministerFilter = 'all';
+var vigFilter = 'all';
 
-function esc(s) { if (!s) return ''; var d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+function esc(s) { if (s == null) return ''; var d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
 function fmtCr(val) {
-  if (val == null) return '\u2014';
-  if (val >= 100000) return '\u20B9' + (val/100000).toFixed(2) + 'L cr';
-  return '\u20B9' + val.toLocaleString('en-IN') + ' cr';
+  if (val == null) return '—';
+  if (val >= 100000) return '₹' + (val / 100000).toFixed(2) + 'L cr';
+  return '₹' + val.toLocaleString('en-IN') + ' cr';
 }
 function fmtChange(curr, prev) {
-  if (!prev) return '\u2014';
+  if (!prev) return '—';
   var pct = ((curr - prev) / prev * 100).toFixed(1);
   var sign = pct > 0 ? '+' : '';
   var color = pct > 0 ? 'var(--green)' : 'var(--red)';
@@ -646,59 +681,292 @@ function utilColor(pct) {
   return 'var(--red)';
 }
 function utilBar(pct) {
-  if (pct == null) return '<span class="text-dim">\u2014</span>';
+  if (pct == null) return '<span class="text-dim">—</span>';
   var c = utilColor(pct);
   return '<div class="util-bar"><div class="fill" style="width:' + Math.min(pct, 100) + '%;background:' + c + ';"></div></div> ' +
          '<span style="font-family:var(--font-mono);font-size:11px;color:' + c + ';font-weight:600;">' + pct.toFixed(0) + '%</span>';
 }
+function jdLink(u, label) {
+  if (!u) return '—';
+  var href = u.indexOf('http') === 0 ? u : 'https://' + u;
+  return '<a class="ext-link" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label || u) + ' ↗</a>';
+}
 
-document.querySelectorAll('.nav-links a').forEach(function (link) {
+async function fetchCached(key, url, force) {
+  if (!force && STORE[key]) return STORE[key];
+  if (!force) {
+    try {
+      var raw = sessionStorage.getItem('jd_' + key);
+      if (raw) { STORE[key] = JSON.parse(raw); return STORE[key]; }
+    } catch (e) {}
+  }
+  var res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  var data = await res.json();
+  STORE[key] = data;
+  try { sessionStorage.setItem('jd_' + key, JSON.stringify(data)); } catch (e) {}
+  return data;
+}
+
+function downloadCsv(filename, headers, rows) {
+  var csv = [headers.join(',')].concat(rows.map(function (r) {
+    return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+  })).join('\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+// ═══════════════ NAVIGATION & LAZY LOADING ═══════════════
+function closeMobileNav() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('navBackdrop').classList.remove('open');
+}
+document.getElementById('menuToggle').addEventListener('click', function () {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('navBackdrop').classList.toggle('open');
+});
+document.getElementById('navBackdrop').addEventListener('click', closeMobileNav);
+
+async function navigateTo(sectionId) {
+  if (!document.getElementById(sectionId)) sectionId = 'dashboard';
+  document.querySelectorAll('.section').forEach(function (s) { s.classList.remove('active'); });
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.classList.toggle('active', a.dataset.section === sectionId);
+  });
+  document.getElementById(sectionId).classList.add('active');
+  if (window.location.hash !== '#' + sectionId) {
+    try { history.replaceState(null, '', '#' + sectionId); } catch (e) {}
+  }
+  closeMobileNav();
+  window.scrollTo(0, 0);
+  await loadSection(sectionId);
+}
+
+document.querySelectorAll('.nav-links a, #radarStatusPill').forEach(function (link) {
   link.addEventListener('click', function (e) {
     e.preventDefault();
-    var target = link.dataset.section;
-    document.querySelectorAll('.section').forEach(function (s) { s.classList.remove('active'); });
-    document.querySelectorAll('.nav-links a').forEach(function (a) { a.classList.remove('active'); });
-    document.getElementById(target).classList.add('active');
-    link.classList.add('active');
-    window.scrollTo(0, 0);
+    navigateTo(link.dataset.section);
   });
 });
 
-// ── renderers ──
+async function loadSection(id) {
+  if (id === 'dashboard') {
+    await Promise.all([
+      fetchCached('union_budget', '/api/union-budget'),
+      fetchCached('state_budgets', '/api/state-budgets')
+    ]);
+    renderDashKpis();
+    renderCharts();
+  } else if (id === 'radar') {
+    var rad = await fetchCached('radar', '/api/radar', true);
+    renderRadar(rad);
+  } else if (id === 'vigilance') {
+    await fetchCached('vigilance', '/api/vigilance');
+    renderVigilance();
+  } else if (id === 'updates') {
+    await Promise.all([
+      fetchCached('pib_updates', '/api/updates'),
+      fetchCached('pib_status', '/api/updates/status', true)
+    ]);
+    renderPib();
+  } else if (id === 'central') {
+    await Promise.all([
+      fetchCached('positions', '/api/positions'),
+      fetchCached('ministers', '/api/ministers'),
+      fetchCached('ministries', '/api/ministries')
+    ]);
+    renderConstitutional();
+    renderMinisters(document.getElementById('ministerSearch').value);
+    renderMinistries(document.getElementById('ministrySearch').value);
+  } else if (id === 'states') {
+    await fetchCached('states', '/api/states');
+    renderStates(document.getElementById('stateSearch').value);
+  } else if (id === 'uts') {
+    await fetchCached('uts', '/api/uts');
+    renderUTs();
+  } else if (id === 'budget') {
+    await fetchCached('union_budget', '/api/union-budget');
+    renderBudget();
+  } else if (id === 'statebudgets') {
+    await fetchCached('state_budgets', '/api/state-budgets');
+    renderStateBudgets(document.getElementById('stateBudgetSearch').value);
+  } else if (id === 'expenditure') {
+    await fetchCached('expenditure', '/api/expenditure');
+    renderExpenditure();
+  } else if (id === 'sources') {
+    await fetchCached('sources', '/api/sources');
+    renderSources();
+  }
+}
+
+// ═══════════════ RENDERERS ═══════════════
 function renderDashKpis() {
-  var el = document.getElementById('dashKpis'); if (!el || !DATA) return;
+  var el = document.getElementById('dashKpis'); if (!el) return;
+  var boot = STORE.bootstrap || {};
+  var rad = (boot.radar && boot.radar.summary) || { healthy: 0, total: 7 };
   var kpis = [
-    {label:'Union Budget 2025-26', value:'\u20B950.65L cr', sub:'Total expenditure', accent:true},
+    {label:'Union Budget 2025-26', value:'₹50.65L cr', sub:'Total expenditure', accent:true},
     {label:'Central Ministries', value:'52', sub:'With departments & secretaries'},
-    {label:'Council of Ministers', value:'71', sub:'+ PM (within 81 cap)'},
+    {label:'Live Radar Sources', value: rad.healthy + ' / ' + rad.total, sub:'Automated cadence crawlers', accent:true},
     {label:'States + UTs', value:'28 + 8', sub:'All cabinets covered'},
-    {label:'State Budgets Combined', value:'\u20B9~68L cr', sub:'FY2025-26 BE, all 28 states', accent:true},
-    {label:'Union Actuals FY24-25', value:'\u20B946.53L cr', sub:'96.5% of the \u20B948.20L cr BE'},
-    {label:'Interest Payments', value:'\u20B912.76L cr', sub:'25.2% of total expenditure'},
-    {label:'CAG Savings FY24-25', value:'\u20B94.91L cr', sub:'3.33% of grants \u2014 voted cuts dominate'}
+    {label:'State Budgets Combined', value:'₹~68L cr', sub:'FY2025-26 BE, all 28 states'},
+    {label:'Union Actuals FY24-25', value:'₹46.53L cr', sub:'96.5% of ₹48.20L cr BE'},
+    {label:'Interest Payments', value:'₹12.76L cr', sub:'25.2% of total expenditure'},
+    {label:'CAG Savings FY24-25', value:'₹4.91L cr', sub:'3.33% of grants'}
   ];
   el.innerHTML = kpis.map(function (k) {
     return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
   }).join('');
 }
 
+function renderRadar(rad) {
+  if (!rad) return;
+  var sum = rad.summary || {};
+  document.getElementById('radarPillText').textContent = 'Radar ' + (sum.healthy || 0) + '/' + (sum.total || 0);
+  var kpis = document.getElementById('radarKpis');
+  kpis.innerHTML = [
+    {label:'Tracked Portals', value: sum.total || 0, sub:'Official govt & parliamentary sources', accent:true},
+    {label:'Enabled Rules', value: sum.enabled || 0, sub:'Active scheduled crawlers'},
+    {label:'Healthy Sources', value: sum.healthy || 0, sub:'Zero unresolved errors', accent:true},
+    {label:'Changes Detected', value: sum.changes_recorded || 0, sub:'SHA-256 verified diffs'}
+  ].map(function (k) {
+    return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
+  }).join('');
+
+  var opts = rad.cadence_options || ['hourly','daily','weekly','monthly','quarterly','yearly'];
+  var body = document.getElementById('radarRulesBody');
+  body.innerHTML = (rad.crawlers || []).map(function (c) {
+    var statusHtml = !c.enabled
+      ? '<span class="status-dot status-idle"></span>Paused'
+      : c.last_error
+        ? '<span class="status-dot status-err"></span>Error (serving cached)'
+        : c.last_success
+          ? '<span class="status-dot status-ok"></span>Healthy (' + c.items_count + ')'
+          : '<span class="status-dot status-idle"></span>Pending first run';
+    var selectHtml = '<select class="cadence-select" data-cid="' + esc(c.id) + '">' +
+      opts.map(function (o) { return '<option value="' + o + '"' + (c.cadence === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') +
+      '</select>';
+    return '<tr>' +
+      '<td><strong>' + esc(c.name) + '</strong><br><span class="text-dim" style="font-size:12px;">' + esc(c.scope) + '</span></td>' +
+      '<td>' + selectHtml + '</td>' +
+      '<td class="mono text-sm">' + statusHtml + (c.last_error ? '<br><small style="color:var(--red);">' + esc(c.last_error.slice(0, 80)) + '</small>' : '') + '</td>' +
+      '<td class="mono text-sm">' + esc(c.last_success || 'Never') + '</td>' +
+      '<td class="mono text-sm">' + esc(c.next_due || 'Due now') + '</td>' +
+      '<td><a class="cite-pill" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">Source ↗</a></td>' +
+      '<td style="white-space:nowrap;">' +
+        '<button class="action-btn run-one-btn" data-cid="' + esc(c.id) + '">Run</button> ' +
+        '<button class="action-btn toggle-one-btn" data-cid="' + esc(c.id) + '" data-enabled="' + c.enabled + '">' + (c.enabled ? 'Pause' : 'Enable') + '</button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+
+  body.querySelectorAll('.cadence-select').forEach(function (sel) {
+    sel.addEventListener('change', async function () {
+      await fetch('/api/radar/rules/' + sel.dataset.cid, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cadence: sel.value })
+      });
+      var fresh = await fetchCached('radar', '/api/radar', true);
+      renderRadar(fresh);
+    });
+  });
+  body.querySelectorAll('.toggle-one-btn').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      var next = btn.dataset.enabled !== 'true';
+      await fetch('/api/radar/rules/' + btn.dataset.cid, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: next })
+      });
+      var fresh = await fetchCached('radar', '/api/radar', true);
+      renderRadar(fresh);
+    });
+  });
+  body.querySelectorAll('.run-one-btn').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      btn.disabled = true; btn.textContent = 'Running…';
+      await fetch('/api/radar/run', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ crawler_id: btn.dataset.cid })
+      });
+      var fresh = await fetchCached('radar', '/api/radar', true);
+      renderRadar(fresh);
+    });
+  });
+
+  var cl = document.getElementById('radarChangelog');
+  var logs = rad.changelog || [];
+  cl.innerHTML = logs.length ? logs.map(function (l) {
+    return '<div class="changelog-item">' +
+      '<div><span class="freq freq-' + esc(l.cadence) + '">' + esc(l.cadence) + '</span> <strong style="margin-left:8px;">' + esc(l.crawler_name) + '</strong> — <span class="text-dim text-sm">' + esc(l.summary) + '</span></div>' +
+      '<div class="cite-row" style="margin-top:0;"><span class="mono text-dim" style="font-size:11px;">' + esc(l.timestamp) + ' · #' + esc(l.content_hash) + '</span><a class="cite-pill" href="' + esc(l.source_url) + '" target="_blank" rel="noopener">' + esc(l.source_name) + ' ↗</a></div>' +
+    '</div>';
+  }).join('') : '<div class="callout"><div class="label">No Diffs Recorded Yet</div><p>Click "Run Due Crawlers Now" above to crawl the live government portals and record baseline content hashes.</p></div>';
+
+  var cag = rad.cagReports || [];
+  document.getElementById('cagLiveCount').textContent = cag.length + ' reports';
+  document.getElementById('cagLiveBody').innerHTML = cag.length ? cag.map(function (r) {
+    return '<tr><td><strong>' + esc(r.title) + '</strong></td><td class="mono">' + esc(r.report_no || '—') + '</td><td>' + esc(r.scope || 'Union') + '</td><td><a class="cite-pill" href="' + esc(r.url) + '" target="_blank" rel="noopener">CAG Report ↗</a></td></tr>';
+  }).join('') : '<tr><td colspan="4" class="text-dim">No CAG reports crawled yet — run the CAG crawler above.</td></tr>';
+
+  var bills = rad.parliamentBills || [];
+  document.getElementById('billsLiveCount').textContent = bills.length + ' bills';
+  document.getElementById('billsLiveBody').innerHTML = bills.length ? bills.map(function (b) {
+    return '<tr><td><strong>' + esc(b.title) + '</strong></td><td class="mono text-sm">' + esc(b.status) + '</td><td><a class="cite-pill" href="' + esc(b.url) + '" target="_blank" rel="noopener">PRS BillTrack ↗</a></td></tr>';
+  }).join('') : '<tr><td colspan="3" class="text-dim">No bills crawled yet — run the Parliament &amp; Bills crawler above.</td></tr>';
+}
+
+function renderVigilance() {
+  var grid = document.getElementById('vigilanceGrid'); if (!grid || !STORE.vigilance) return;
+  var q = (document.getElementById('vigilanceSearch').value || '').toLowerCase();
+  var items = STORE.vigilance.filter(function (v) {
+    if (vigFilter !== 'all' && v.severity !== vigFilter) return false;
+    if (q && (v.title + ' ' + v.detail + ' ' + v.category).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  grid.innerHTML = items.map(function (v, idx) {
+    var cites = (v.citations || []).map(function (c) {
+      return '<a class="cite-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + ' ↗</a>';
+    }).join('');
+    return '<div class="vig-item ' + esc(v.severity) + '">' +
+      '<div class="vig-head"><span class="vig-cat">' + esc(v.category) + ' · ' + esc(v.severity) + '</span>' +
+      '<button class="action-btn copy-brief-btn" data-idx="' + idx + '">Copy Cited Brief</button></div>' +
+      '<h4>' + esc(v.title) + '</h4><p>' + esc(v.detail) + '</p>' +
+      (cites ? '<div class="cite-row">' + cites + '</div>' : '') +
+    '</div>';
+  }).join('') || '<div class="callout"><p>No matching vigilance flags.</p></div>';
+
+  grid.querySelectorAll('.copy-brief-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = items[Number(btn.dataset.idx)];
+      var urls = (item.citations || []).map(function (c) { return '- ' + c.label + ': ' + c.url; }).join('\n');
+      var text = item.title + '\n' + item.detail + '\n\nSources:\n' + urls + '\n(via JanDrishti Transparency Radar)';
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied ✓';
+      setTimeout(function () { btn.textContent = 'Copy Cited Brief'; }, 2000);
+    });
+  });
+}
+
 function renderConstitutional() {
-  var body = document.getElementById('constitutionalBody'); if (!body || !DATA) return;
-  body.innerHTML = DATA.constitutionalPositions.map(function (p) {
+  var body = document.getElementById('constitutionalBody'); if (!body || !STORE.positions) return;
+  body.innerHTML = STORE.positions.map(function (p) {
     var badge = p.verification === 'verified-2026' ? '<span class="role-badge role-cabinet">Verified</span>'
       : p.verification === 'needs-verification' ? '<span class="role-badge" style="background:var(--amber-light);color:var(--amber);">Verify</span>'
       : '<span class="role-badge role-mos">Medium</span>';
-    return '<tr><td><strong>' + esc(p.office) + '</strong></td><td>' + esc(p.holder) + '</td><td class="mono">' + esc(p.since || '\u2014') + '</td><td class="text-sm">' + esc(p.note || '\u2014') + '</td><td>' + badge + '</td></tr>';
+    return '<tr><td><strong>' + esc(p.office) + '</strong></td><td>' + esc(p.holder) + '</td><td class="mono">' + esc(p.since || '—') + '</td><td class="text-sm">' + esc(p.note || '—') + '</td><td>' + badge + (p.source ? '<br><span class="text-dim" style="font-size:11px;">' + esc(p.source) + '</span>' : '') + '</td></tr>';
   }).join('');
 }
 
-var ministerFilter = 'all';
 function renderMinisters(search) {
-  var body = document.getElementById('ministersBody'); if (!body || !DATA) return;
+  var body = document.getElementById('ministersBody'); if (!body || !STORE.ministers) return;
+  var mData = STORE.ministers;
   var rows = [{role:'PM', name:'Narendra Modi', portfolios:'PM; Personnel, Public Grievances & Pensions; Dept. of Atomic Energy; Dept. of Space; all unallocated portfolios', type:'cabinet'}];
-  DATA.cabinetMinisters.forEach(function (m) { rows.push({role:'Cabinet', name:m[0], portfolios:m[1], type:'cabinet'}); });
-  DATA.mosIC.forEach(function (m) { rows.push({role:'MoS (IC)', name:m[0], portfolios:m[1], type:'mos-ic'}); });
-  DATA.mos.forEach(function (m) { rows.push({role:'MoS', name:m[0], portfolios:m[1], type:'mos'}); });
+  mData.cabinet.forEach(function (m) { rows.push({role:'Cabinet', name:m[0], portfolios:m[1], type:'cabinet'}); });
+  mData.mos_independent_charge.forEach(function (m) { rows.push({role:'MoS (IC)', name:m[0], portfolios:m[1], type:'mos-ic'}); });
+  mData.mos.forEach(function (m) { rows.push({role:'MoS', name:m[0], portfolios:m[1], type:'mos'}); });
   if (ministerFilter !== 'all') rows = rows.filter(function (r) { return r.type === ministerFilter; });
   if (search) { var s = search.toLowerCase(); rows = rows.filter(function (r) { return r.name.toLowerCase().indexOf(s) > -1 || r.portfolios.toLowerCase().indexOf(s) > -1; }); }
   body.innerHTML = rows.map(function (r) {
@@ -710,8 +978,8 @@ function renderMinisters(search) {
 }
 
 function renderMinistries(search) {
-  var body = document.getElementById('ministriesBody'); if (!body || !DATA) return;
-  var ministries = DATA.ministries;
+  var body = document.getElementById('ministriesBody'); if (!body || !STORE.ministries) return;
+  var ministries = STORE.ministries;
   if (search) {
     var s = search.toLowerCase();
     ministries = ministries.filter(function (m) {
@@ -719,36 +987,36 @@ function renderMinistries(search) {
     });
   }
   body.innerHTML = ministries.map(function (m, i) {
-    return '<tr><td class="mono">' + (i+1) + '</td><td><strong>' + esc(m.ministry) + '</strong></td><td class="text-sm">' + ((m.departments || []).map(function (d) { return '\u2022 ' + esc(d); }).join('<br>') || '\u2014') + '</td><td>' + esc(m.minister_in_charge || '\u2014') + '</td><td class="text-sm mono">' + esc(m.secretary_or_head || '\u2014') + '</td></tr>';
+    return '<tr><td class="mono">' + (i+1) + '</td><td><strong>' + esc(m.ministry) + '</strong></td><td class="text-sm">' + ((m.departments || []).map(function (d) { return '• ' + esc(d); }).join('<br>') || '—') + '</td><td>' + esc(m.minister_in_charge || '—') + '</td><td class="text-sm mono">' + esc(m.secretary_or_head || '—') + '</td></tr>';
   }).join('');
 }
 
 function renderStates(search) {
-  var grid = document.getElementById('statesGrid'); if (!grid || !DATA) return;
-  var st = DATA.states;
+  var grid = document.getElementById('statesGrid'); if (!grid || !STORE.states) return;
+  var st = STORE.states;
   if (search) { var s = search.toLowerCase(); st = st.filter(function (x) { return x.state.toLowerCase().indexOf(s) > -1 || (x.chief_minister || '').toLowerCase().indexOf(s) > -1; }); }
   grid.innerHTML = st.map(function (s) {
     var ministers = (s.key_ministers || []).map(function (m) {
       return '<div class="minister-item"><span class="name">' + esc(m[0]) + '</span><span class="portfolio">' + esc(m[1]) + '</span></div>';
     }).join('');
     return '<div class="state-card" onclick="this.classList.toggle(\'expanded\')">' +
-      '<div class="header"><h4>' + esc(s.state) + '</h4><div class="party">' + esc(s.party_alliance || '') + (s.cm_since ? ' \u00b7 CM since ' + esc(s.cm_since) : '') + '</div></div>' +
+      '<div class="header"><h4>' + esc(s.state) + '</h4><div class="party">' + esc(s.party_alliance || '') + (s.cm_since ? ' · CM since ' + esc(s.cm_since) : '') + '</div></div>' +
       '<div class="body">' +
       '<div class="row"><span class="key">Chief Minister</span><span class="val">' + esc(s.chief_minister) + '</span></div>' +
-      '<div class="row"><span class="key">Governor</span><span class="val">' + esc(s.governor || '\u2014') + '</span></div>' +
-      '<div class="row"><span class="key">Chief Secretary</span><span class="val">' + esc(s.chief_secretary || '\u2014') + '</span></div>' +
+      '<div class="row"><span class="key">Governor</span><span class="val">' + esc(s.governor || '—') + '</span></div>' +
+      '<div class="row"><span class="key">Chief Secretary</span><span class="val">' + esc(s.chief_secretary || '—') + '</span></div>' +
       '<div class="row"><span class="key">Capital</span><span class="val">' + esc(s.capital) + '</span></div>' +
-      '<div class="row"><span class="key">Website</span><span class="val mono" style="font-size:11px;">' + (s.website ? '<a href="' + esc(s.website) + '" target="_blank" rel="noopener">' + esc(s.website.replace(/^https?:\/\//, '')) + ' \u2197</a>' : '\u2014') + '</span></div>' +
+      '<div class="row"><span class="key">Official Portal</span><span class="val mono" style="font-size:11px;">' + (s.website ? jdLink(s.website, s.website.replace(/^https?:\/\//, '')) : '—') + '</span></div>' +
       '</div>' +
-      (ministers ? '<div class="ministers"><h5>Key Ministers & Portfolios</h5>' + ministers + '</div><button class="expand-btn">Click to expand/collapse ministers \u2192</button>' : '') +
+      (ministers ? '<div class="ministers"><h5>Key Ministers &amp; Portfolios</h5>' + ministers + '</div><button class="expand-btn">Click to expand/collapse ministers →</button>' : '') +
       '</div>';
   }).join('');
 }
 
 function renderUTs() {
-  var grid = document.getElementById('utsGrid'); if (!grid || !DATA) return;
-  grid.innerHTML = DATA.uts.map(function (u) {
-    var head = u.chief_minister || u.administrator || '\u2014';
+  var grid = document.getElementById('utsGrid'); if (!grid || !STORE.uts) return;
+  grid.innerHTML = STORE.uts.map(function (u) {
+    var head = u.chief_minister || u.administrator || '—';
     var headLabel = u.has_legislature ? 'Chief Minister' : 'Administrator / LG';
     var ministers = (u.key_ministers || []).map(function (m) {
       return '<div class="minister-item"><span class="name">' + esc(m[0]) + '</span><span class="portfolio">' + esc(m[1]) + '</span></div>';
@@ -758,46 +1026,42 @@ function renderUTs() {
       '<div class="body">' +
       '<div class="row"><span class="key">' + headLabel + '</span><span class="val">' + esc(head) + '</span></div>' +
       (u.lieutenant_governor ? '<div class="row"><span class="key">Lt. Governor</span><span class="val">' + esc(u.lieutenant_governor) + '</span></div>' : '') +
-      '<div class="row"><span class="key">Chief Secretary</span><span class="val">' + esc(u.chief_secretary || '\u2014') + '</span></div>' +
-      '<div class="row"><span class="key">Capital</span><span class="val">' + esc(u.capital || '\u2014') + '</span></div>' +
+      '<div class="row"><span class="key">Chief Secretary</span><span class="val">' + esc(u.chief_secretary || '—') + '</span></div>' +
+      '<div class="row"><span class="key">Capital</span><span class="val">' + esc(u.capital || '—') + '</span></div>' +
       '</div>' +
-      (ministers ? '<div class="ministers"><h5>Key Ministers</h5>' + ministers + '</div><button class="expand-btn">Expand \u2192</button>' : '') +
+      (ministers ? '<div class="ministers"><h5>Key Ministers</h5>' + ministers + '</div><button class="expand-btn">Expand →</button>' : '') +
       '</div>';
   }).join('');
 }
 
 function renderBudget() {
-  if (!DATA) return;
+  var ub = STORE.union_budget; if (!ub) return;
   var body = document.getElementById('budgetBody');
-  if (body) body.innerHTML = DATA.ministryBudgets.map(function (m, i) {
+  if (body) body.innerHTML = ub.ministry_budgets.map(function (m, i) {
     return '<tr><td class="mono">' + (i+1) + '</td><td><strong>' + esc(m.ministry) + '</strong></td><td class="num">' + fmtCr(m.be_2526) + '</td><td class="num">' + fmtCr(m.be_2425) + '</td><td class="num">' + fmtChange(m.be_2526, m.be_2425) + '</td><td class="num">' + m.pct + '%</td></tr>';
   }).join('');
   var tbody = document.getElementById('schemeBody');
-  if (tbody) tbody.innerHTML = DATA.schemeBudgets.map(function (s) {
-    var cutCell = '\u2014';
+  if (tbody) tbody.innerHTML = ub.scheme_budgets.map(function (s) {
+    var cutCell = '—';
     if (s.be_2425 && s.re_2425) {
       var pct = ((s.be_2425 - s.re_2425) / s.be_2425 * 100).toFixed(0);
-      cutCell = pct <= 5 ? '<span style="color:var(--green);">\u2212' + pct + '%</span>'
-        : pct <= 25 ? '<span style="color:var(--amber);">\u2212' + pct + '%</span>'
-        : '<span style="color:var(--red);font-weight:600;">\u2212' + pct + '%</span>';
+      cutCell = pct <= 5 ? '<span style="color:var(--green);">−' + pct + '%</span>'
+        : pct <= 25 ? '<span style="color:var(--amber);">−' + pct + '%</span>'
+        : '<span style="color:var(--red);font-weight:600;">−' + pct + '%</span>';
     }
-    return '<tr><td><strong>' + esc(s.scheme) + '</strong></td><td class="text-sm">' + esc(s.ministry) + '</td><td class="num">' + fmtCr(s.be_2425) + '</td><td class="num">' + (s.re_2425 ? fmtCr(s.re_2425) : '\u2014') + '</td><td class="num">' + fmtCr(s.be_2526) + '</td><td class="num">' + cutCell + '</td></tr>';
+    return '<tr><td><strong>' + esc(s.scheme) + '</strong></td><td class="text-sm">' + esc(s.ministry) + '</td><td class="num">' + fmtCr(s.be_2425) + '</td><td class="num">' + (s.re_2425 ? fmtCr(s.re_2425) : '—') + '</td><td class="num">' + fmtCr(s.be_2526) + '</td><td class="num">' + cutCell + '</td></tr>';
   }).join('');
   var tk = document.getElementById('taxpayerKpis');
   if (tk) {
     var facts = [
-      {label:'Total Expenditure', value:'\u20B950.65L', sub:'crore'},
-      {label:'Revenue Expenditure', value:'\u20B939.44L', sub:'crore (78%)'},
-      {label:'Capital Expenditure', value:'\u20B911.21L', sub:'3.1% of GDP', accent:true},
-      {label:'Fiscal Deficit', value:'\u20B915.69L', sub:'4.4% of GDP'},
-      {label:'Interest Payments', value:'\u20B912.76L', sub:'25.2% of expenditure'},
-      {label:'Pensions', value:'\u20B92.77L', sub:'crore'},
-      {label:'Subsidies', value:'\u20B93.83L', sub:'Food \u20B92.03L + Fert \u20B91.68L'},
-      {label:'Transfers to States', value:'\u20B925.60L', sub:'Devolution + grants', accent:true},
-      {label:'Defence', value:'\u20B96.81L', sub:'13.4% of budget'},
-      {label:'Central Debt', value:'56.1%', sub:'of GDP (target ~50% by 2031)'},
-      {label:'Welfare (MGNREGA+PM-KISAN)', value:'\u20B91.49L', sub:'2.9% of budget'},
-      {label:'Effective Capex', value:'\u20B915.75L', sub:'incl. grants-in-aid for capex'}
+      {label:'Total Expenditure', value:'₹50.65L', sub:'crore'},
+      {label:'Revenue Expenditure', value:'₹39.44L', sub:'crore (78%)'},
+      {label:'Capital Expenditure', value:'₹11.21L', sub:'3.1% of GDP', accent:true},
+      {label:'Fiscal Deficit', value:'₹15.69L', sub:'4.4% of GDP'},
+      {label:'Interest Payments', value:'₹12.76L', sub:'25.2% of expenditure'},
+      {label:'Transfers to States', value:'₹25.60L', sub:'Devolution + grants', accent:true},
+      {label:'Defence', value:'₹6.81L', sub:'13.4% of budget'},
+      {label:'Central Debt', value:'56.1%', sub:'of GDP'}
     ];
     tk.innerHTML = facts.map(function (k) {
       return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
@@ -806,40 +1070,37 @@ function renderBudget() {
 }
 
 function renderStateBudgets(search) {
-  if (!DATA) return;
+  var list = STORE.state_budgets; if (!list) return;
   var kpis = document.getElementById('stateBudgetKpis');
   if (kpis) {
-    var sorted = DATA.stateBudgets.slice().sort(function (a, b) { return (b.budget_size_cr || 0) - (a.budget_size_cr || 0); });
-    var items = [
-      {label:'Combined Outlay', value:'\u20B9~68L cr', sub:'All 28 states, FY2025-26 BE', accent:true},
-      {label:'Largest: ' + sorted[0].state, value: sorted[0].budget_size_display, sub:'Followed by ' + sorted[1].state + ' (' + sorted[1].budget_size_display + ')'},
-      {label:'States Above 3% Deficit', value:'14', sub:'Highest: Arunachal 8.9%, Sikkim 5.8%'},
-      {label:'Combined Fiscal Deficit', value:'3.3%', sub:'of GDP, all states (RBI)'},
-      {label:'Most Conservative', value:'Gujarat 2.0%', sub:'Jharkhand 2.0%, Goa 2.1%, Haryana 2.67%'},
-      {label:'States\u2019 Actual Spend FY24-25', value:'\u20B952.8L cr', sub:'91.5% of their RE'}
-    ];
-    kpis.innerHTML = items.map(function (k) {
+    var sorted = list.slice().sort(function (a, b) { return (b.budget_size_cr || 0) - (a.budget_size_cr || 0); });
+    kpis.innerHTML = [
+      {label:'Combined Outlay', value:'₹~68L cr', sub:'All 28 states, FY2025-26 BE', accent:true},
+      {label:'Largest: ' + sorted[0].state, value: sorted[0].budget_size_display, sub:'Followed by ' + sorted[1].state},
+      {label:'States Above 3% Deficit', value:'14', sub:'Highest: Arunachal 8.9%'},
+      {label:'Combined Fiscal Deficit', value:'3.3%', sub:'of GDP, all states (RBI)'}
+    ].map(function (k) {
       return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
     }).join('');
   }
   var body = document.getElementById('stateBudgetBody'); if (!body) return;
-  var sb = DATA.stateBudgets.slice().sort(function (a, b) { return (b.budget_size_cr || 0) - (a.budget_size_cr || 0); });
+  var sb = list.slice().sort(function (a, b) { return (b.budget_size_cr || 0) - (a.budget_size_cr || 0); });
   if (search) { var s = search.toLowerCase(); sb = sb.filter(function (x) { return x.state.toLowerCase().indexOf(s) > -1; }); }
   body.innerHTML = sb.map(function (s, i) {
-    var allocs = (s.key_allocations || []).slice(0, 3).map(function (a) { return '\u2022 ' + esc(a.sector) + ' \u2014 ' + fmtCr(a.amount_cr); }).join('<br>');
-    var fd = s.fiscal_deficit_pct != null ? s.fiscal_deficit_pct + '%' : '\u2014';
+    var allocs = (s.key_allocations || []).slice(0, 3).map(function (a) { return '• ' + esc(a.sector) + ' — ' + fmtCr(a.amount_cr); }).join('<br>');
+    var fd = s.fiscal_deficit_pct != null ? s.fiscal_deficit_pct + '%' : '—';
     var fdColor = s.fiscal_deficit_pct > 4 ? 'var(--red)' : s.fiscal_deficit_pct > 3 ? 'var(--amber)' : 'var(--green)';
-    return '<tr><td class="mono">' + (i+1) + '</td><td><strong>' + esc(s.state) + '</strong></td><td class="num">' + esc(s.budget_size_display) + '</td><td class="num"><span style="color:' + fdColor + ';font-weight:600;">' + fd + '</span></td><td class="text-sm">' + (allocs || '\u2014') + '</td><td class="text-sm mono">' + esc(s.budget_portal_url || '\u2014') + '</td></tr>';
+    return '<tr><td class="mono">' + (i+1) + '</td><td><strong>' + esc(s.state) + '</strong></td><td class="num">' + esc(s.budget_size_display) + '</td><td class="num"><span style="color:' + fdColor + ';font-weight:600;">' + fd + '</span></td><td class="text-sm">' + (allocs || '—') + '</td><td class="text-sm mono">' + (s.budget_portal_url ? jdLink(s.budget_portal_url) : '—') + '</td></tr>';
   }).join('');
 }
 
 function renderExpenditure() {
-  if (!DATA) return;
+  var ex = STORE.expenditure; if (!ex) return;
   var body = document.getElementById('unionActualsBody');
   if (body) {
     var rows = [
-      {fy:'FY2024-25 (audited)', be:4820512, re:4717000, actual:4652867, util:96.5, note:'Fiscal deficit 4.62% of GDP (CAG audited); capex \u20B98.58L cr (+6.3%)'},
-      {fy:'FY2025-26 (provisional)', be:5065345, re:4965000, actual:4905151, util:98.8, note:'Deficit target 4.40% met via \u20B91.6\u20131.7L cr expenditure compression'}
+      {fy:'FY2024-25 (audited)', be:4820512, re:4717000, actual:4652867, util:96.5, note:'Fiscal deficit 4.62% of GDP (CAG audited)'},
+      {fy:'FY2025-26 (provisional)', be:5065345, re:4965000, actual:4905151, util:98.8, note:'Deficit target 4.40% met via expenditure compression'}
     ];
     body.innerHTML = rows.map(function (r) {
       return '<tr><td><strong>' + r.fy + '</strong></td><td class="num">' + fmtCr(r.be) + '</td><td class="num">' + fmtCr(r.re) + '</td><td class="num"><strong>' + fmtCr(r.actual) + '</strong></td><td>' + utilBar(r.util) + '</td><td class="text-sm">' + esc(r.note) + '</td></tr>';
@@ -847,68 +1108,47 @@ function renderExpenditure() {
   }
   var cga = document.getElementById('cgaKpis');
   if (cga) {
-    var x = DATA.unionActuals.fy26_27_apr_jul;
-    var items = [
-      {label:'Spent Apr\u2013Jul 2026', value:fmtCr(x.total_exp), sub:x.pct_of_be + '% of BE (vs ' + x.pct_yoy + '% a year ago)'},
-      {label:'Revenue Receipts', value:fmtCr(x.revenue_receipts), sub:'Net tax at 29.5% of BE (vs 23.3% YoY)'},
-      {label:'Fiscal Deficit So Far', value:fmtCr(x.fiscal_deficit), sub:x.fd_pct_of_be + '% of the \u20B916.96L cr / 4.3% target'},
-      {label:'Full-Year Budget FY26-27', value:fmtCr(x.be_total), sub:'4.3% of GDP deficit target', accent:true},
-      {label:'Capex Front-Loaded', value:'36.9%', sub:'of BE already spent \u2014 30%+ above last year'},
-      {label:'RBI Dividend', value:'\u20B92.87L cr', sub:'Record; normalised the April deficit spike'}
-    ];
-    cga.innerHTML = items.map(function (k) {
+    var x = ex.union_actuals.fy26_27_apr_jul;
+    cga.innerHTML = [
+      {label:'Spent Apr–Jul 2026', value:fmtCr(x.total_exp), sub:x.pct_of_be + '% of BE'},
+      {label:'Revenue Receipts', value:fmtCr(x.revenue_receipts), sub:'Net tax at 29.5% of BE'},
+      {label:'Fiscal Deficit So Far', value:fmtCr(x.fiscal_deficit), sub:x.fd_pct_of_be + '% of target'},
+      {label:'Full-Year Budget FY26-27', value:fmtCr(x.be_total), sub:'4.3% of GDP deficit target', accent:true}
+    ].map(function (k) {
       return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
     }).join('');
   }
   var su = document.getElementById('schemeUtilBody');
-  if (su) su.innerHTML = DATA.schemeUtilisation.map(function (s) {
-    return '<tr><td><strong>' + esc(s.scheme) + '</strong>' + (s.note ? '<br><small class="text-dim">' + esc(s.note) + '</small>' : '') + '</td><td class="num">' + fmtCr(s.be_2425) + '</td><td class="num"><strong>' + fmtCr(s.actual_2425) + '</strong></td><td>' + utilBar(s.utilisation_pct) + '</td><td class="text-sm">' + esc(s.physical || '\u2014') + '</td></tr>';
+  if (su) su.innerHTML = ex.scheme_utilisation.map(function (s) {
+    return '<tr><td><strong>' + esc(s.scheme) + '</strong>' + (s.note ? '<br><small class="text-dim">' + esc(s.note) + '</small>' : '') + '</td><td class="num">' + fmtCr(s.be_2425) + '</td><td class="num"><strong>' + fmtCr(s.actual_2425) + '</strong></td><td>' + utilBar(s.utilisation_pct) + '</td><td class="text-sm">' + esc(s.physical || '—') + '</td></tr>';
   }).join('');
   var cagK = document.getElementById('cagKpis');
-  if (cagK) {
-    var items = [
-      {label:'Total Savings (FY24-25)', value:'\u20B94.91L cr', sub:'3.33% of \u20B9142.63L cr appropriations', accent:true},
-      {label:'Voted Savings', value:'\u20B94.22L cr', sub:'86% of total \u2014 ~9% of the voted (programme) budget'},
-      {label:'Pending Utilisation Certificates', value:'33,973', sub:'worth \u20B954,282 crore'},
-      {label:'Misclassification Flagged', value:'\u20B912,754 cr', sub:'by CAG audit'}
-    ];
-    cagK.innerHTML = items.map(function (k) {
-      return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
-    }).join('');
-  }
+  if (cagK) cagK.innerHTML = [
+    {label:'Total Savings (FY24-25)', value:'₹4.91L cr', sub:'3.33% of appropriations', accent:true},
+    {label:'Voted Savings', value:'₹4.22L cr', sub:'86% of total'},
+    {label:'Pending UCs', value:'33,973', sub:'worth ₹54,282 crore'},
+    {label:'Misclassification', value:'₹12,754 cr', sub:'flagged by CAG'}
+  ].map(function (k) {
+    return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
+  }).join('');
   var cs = document.getElementById('cagSavingsBody');
-  if (cs) cs.innerHTML = (DATA.cagHighlights.biggest_pct || []).map(function (b) {
+  if (cs) cs.innerHTML = (ex.cag_highlights.biggest_pct || []).map(function (b) {
     return '<tr><td>' + esc(b.grant) + '</td><td class="num"><span style="color:var(--red);font-weight:600;">' + b.savings_pct.toFixed(1) + '%</span></td></tr>';
   }).join('');
   var sa = document.getElementById('statesActualKpis');
-  if (sa) {
-    var items = [
-      {label:'States\u2019 Actual Expenditure', value:'\u20B952.8L cr', sub:'2024-25 provisional actual', accent:true},
-      {label:'vs Revised Estimate', value:'\u20B957.7L cr', sub:'91.5% utilisation'},
-      {label:'Combined Fiscal Deficit', value:'3.3% of GDP', sub:'\u20B910.8 lakh crore'},
-      {label:'Key Driver of Shortfall', value:'\u20B92.4L cr', sub:'Centre grants fell from \u20B96.9L cr (RE) to \u20B94.5L cr actual'}
-    ];
-    sa.innerHTML = items.map(function (k) {
-      return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
-    }).join('');
-  }
-}
-
-function renderVigilance() {
-  var grid = document.getElementById('vigilanceGrid'); if (!grid || !DATA) return;
-  grid.innerHTML = DATA.vigilance.map(function (v) {
-    return '<div class="vig-item ' + v.severity + '"><span class="vig-cat">' + esc(v.category) + '</span><h4>' + esc(v.title) + '</h4><p>' + esc(v.detail) + '</p></div>';
+  if (sa) sa.innerHTML = [
+    {label:'States Actual Expenditure', value:'₹52.8L cr', sub:'2024-25 provisional actual', accent:true},
+    {label:'vs Revised Estimate', value:'₹57.7L cr', sub:'91.5% utilisation'},
+    {label:'Combined Fiscal Deficit', value:'3.3% of GDP', sub:'₹10.8 lakh crore'},
+    {label:'Centre Grants Shortfall', value:'₹2.4L cr', sub:'RE ₹6.9L cr → Actual ₹4.5L cr'}
+  ].map(function (k) {
+    return '<div class="kpi-card' + (k.accent ? ' accent' : '') + '"><div class="label">' + k.label + '</div><div class="value">' + k.value + '</div><div class="sub">' + k.sub + '</div></div>';
   }).join('');
 }
 
-function jdLink(u) {
-  if (!u) return '—';
-  var href = u.indexOf('http') === 0 ? u : 'https://' + u;
-  return '<a class="ext-link" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(u) + ' ↗</a>';
-}
 function renderSources() {
-  var body = document.getElementById('sourcesBody'); if (!body || !DATA) return;
-  body.innerHTML = DATA.dataSources.map(function (s) {
+  var body = document.getElementById('sourcesBody'); if (!body || !STORE.sources) return;
+  body.innerHTML = STORE.sources.map(function (s) {
     return '<tr><td><strong>' + esc(s.name) + '</strong></td><td class="mono text-sm">' + jdLink(s.url) + '</td><td class="text-sm">' + esc(s.format) + '</td><td>' + (s.api ? '<span class="ds-api">Yes</span>' : '<span class="ds-no-api">No</span>') + '</td><td class="text-sm">' + esc(s.cadence) + '</td><td class="text-sm">' + esc(s.scope) + '</td></tr>';
   }).join('');
 }
@@ -917,45 +1157,43 @@ function renderPib() {
   var feed = document.getElementById('pibFeed'); if (!feed) return;
   var empty = document.getElementById('pibEmpty');
   var meta = document.getElementById('pibMeta');
-  var updates = DATA ? DATA.pibUpdates : [];
+  var updates = STORE.pib_updates || [];
   if (!updates.length) { if (empty) empty.style.display = 'block'; return; }
   if (empty) empty.style.display = 'none';
   if (meta) {
-    var st = DATA.pibStatus || {};
+    var st = STORE.pib_status || {};
     var line = 'FEED FETCHED ' + ((st.last_success || (updates[0] && updates[0].fetched_at) || 'unknown').toUpperCase()) +
-      ' \u00b7 ' + updates.length + ' RELEASES \u00b7 SOURCE: PIB.GOV.IN';
-    if (st.last_error) {
-      line += ' \u00b7 STALE FEED \u2014 LAST FETCH ATTEMPT FAILED (' + (st.last_attempt || 'unknown') + ')';
-    }
+      ' · ' + updates.length + ' RELEASES · SOURCE: PIB.GOV.IN';
+    if (st.last_error) line += ' · STALE FEED — LAST ATTEMPT FAILED (' + (st.last_attempt || 'unknown') + ')';
     meta.textContent = line;
     meta.style.color = st.last_error ? '#f0b429' : '';
   }
   feed.innerHTML = updates.map(function (u) {
+    var citeUrl = (u.citation && u.citation.source_url) || u.url;
     return '<div class="pib-item">' +
       '<div class="pib-meta"><span class="pib-ministry">' + esc(u.ministry) + '</span><span>' + esc(u.date) + '</span></div>' +
       (u.url ? '<h4><a href="' + esc(u.url) + '" target="_blank" rel="noopener">' + esc(u.title) + '</a></h4>' : '<h4>' + esc(u.title) + '</h4>') +
       (u.summary ? '<p>' + esc(u.summary) + '</p>' : '') +
-      (u.url ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener">Read on PIB \u2192</a>' : '') +
+      (citeUrl ? '<div class="cite-row"><a class="cite-pill" href="' + esc(citeUrl) + '" target="_blank" rel="noopener">Official PIB Citation ↗</a></div>' : '') +
       '</div>';
   }).join('');
 }
 
-// ── charts (theme-aware, rebuilt on toggle) ──
-function tickColor() {
-  return getComputedStyle(document.documentElement).getPropertyValue('--chart-tick').trim() || '#7a8296';
-}
+// ═══════════════ CHARTS ═══════════════
+function tickColor() { return getComputedStyle(document.documentElement).getPropertyValue('--chart-tick').trim() || '#7a8296'; }
 function destroyCharts() { charts.forEach(function (c) { c.destroy(); }); charts = []; }
 function renderCharts() {
-  if (!DATA || typeof Chart === 'undefined') return;
+  var ub = STORE.union_budget;
+  var sbList = STORE.state_budgets;
+  if (!ub || typeof Chart === 'undefined') return;
   destroyCharts();
   var tc = tickColor();
   var fam = "'IBM Plex Mono', monospace";
   var mCtx = document.getElementById('ministryChart');
   if (mCtx) charts.push(new Chart(mCtx, { type: 'bar',
-    data: { labels: DATA.ministryBudgets.map(function (m) { return m.ministry.length > 25 ? m.ministry.substring(0, 22) + '\u2026' : m.ministry; }),
-      datasets: [{ label: '2025-26 BE (\u20B9 crore)', data: DATA.ministryBudgets.map(function (m) { return m.be_2526; }), backgroundColor: 'rgba(30, 58, 95, 0.75)', borderColor: 'rgba(30, 58, 95, 1)', borderWidth: 1, borderRadius: 4 }] },
-    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+    data: { labels: ub.ministry_budgets.map(function (m) { return m.ministry.length > 25 ? m.ministry.substring(0, 22) + '…' : m.ministry; }),
+      datasets: [{ label: '2025-26 BE (₹ crore)', data: ub.ministry_budgets.map(function (m) { return m.be_2526; }), backgroundColor: 'rgba(30, 58, 95, 0.75)', borderRadius: 4 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
       scales: { x: { ticks: { font: { family: fam, size: 10 }, color: tc } }, y: { ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 11 }, color: tc } } } } }));
   var cCtx = document.getElementById('compositionChart');
   if (cCtx) charts.push(new Chart(cCtx, { type: 'doughnut',
@@ -963,99 +1201,162 @@ function renderCharts() {
       datasets: [{ data: [12.76, 6.81, 3.83, 2.77, 25.60, 11.21, 12.67],
         backgroundColor: ['rgba(185,28,28,0.8)','rgba(30,58,95,0.8)','rgba(180,83,9,0.8)','rgba(107,114,128,0.8)','rgba(201,162,39,0.8)','rgba(21,128,61,0.8)','rgba(45,74,115,0.5)'],
         borderColor: 'rgba(128,128,128,0.3)', borderWidth: 2 }] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'right', labels: { font: { family: "'IBM Plex Sans', sans-serif", size: 11 }, color: tc, padding: 8, boxWidth: 12 } } } } }));
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { family: "'IBM Plex Sans', sans-serif", size: 11 }, color: tc, padding: 8, boxWidth: 12 } } } } }));
   var sCtx = document.getElementById('schemeChart');
   if (sCtx) {
-    var schemes = DATA.schemeBudgets.filter(function (s) { return s.be_2425 > 5000; });
+    var schemes = ub.scheme_budgets.filter(function (s) { return s.be_2425 > 5000; });
     charts.push(new Chart(sCtx, { type: 'bar',
       data: { labels: schemes.map(function (s) { return s.scheme; }),
         datasets: [
           { label: '2024-25 BE', data: schemes.map(function (s) { return s.be_2425; }), backgroundColor: 'rgba(30,58,95,0.75)', borderRadius: 3 },
           { label: '2024-25 RE', data: schemes.map(function (s) { return s.re_2425 || 0; }), backgroundColor: 'rgba(185,28,28,0.75)', borderRadius: 3 },
           { label: '2025-26 BE', data: schemes.map(function (s) { return s.be_2526; }), backgroundColor: 'rgba(201,162,39,0.75)', borderRadius: 3 } ] },
-      options: { responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { font: { family: "'IBM Plex Sans', sans-serif", size: 11 }, color: tc } } },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { family: "'IBM Plex Sans', sans-serif", size: 11 }, color: tc } } },
         scales: { x: { ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 10 }, color: tc, maxRotation: 45 } }, y: { ticks: { font: { family: fam, size: 10 }, color: tc } } } } }));
   }
   var sbCtx = document.getElementById('stateBudgetChart');
-  if (sbCtx) {
-    var sb = DATA.stateBudgets.slice().sort(function (a, b) { return (a.budget_size_cr || 0) - (b.budget_size_cr || 0); });
+  if (sbCtx && sbList) {
+    var sb = sbList.slice().sort(function (a, b) { return (a.budget_size_cr || 0) - (b.budget_size_cr || 0); });
     charts.push(new Chart(sbCtx, { type: 'bar',
       data: { labels: sb.map(function (s) { return s.state; }),
-        datasets: [{ label: 'Budget size (\u20B9 crore)', data: sb.map(function (s) { return s.budget_size_cr; }), backgroundColor: 'rgba(201,162,39,0.75)', borderColor: 'rgba(201,162,39,1)', borderWidth: 1, borderRadius: 3 }] },
-      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        datasets: [{ label: 'Budget size (₹ crore)', data: sb.map(function (s) { return s.budget_size_cr; }), backgroundColor: 'rgba(201,162,39,0.75)', borderRadius: 3 }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
         scales: { x: { ticks: { font: { family: fam, size: 9 }, color: tc } }, y: { ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 10 }, color: tc } } } } }));
   }
 }
 
-// ── PIB live refresh ──
+// ═══════════════ ACTIONS & COMMAND PALETTE ═══════════════
 document.getElementById('refreshPib').addEventListener('click', async function () {
-  var btn = this;
-  btn.disabled = true;
-  btn.querySelector('span').textContent = 'Fetching from PIB\u2026';
+  var btn = this; btn.disabled = true; btn.querySelector('span').textContent = 'Fetching from PIB…';
   try {
     var res = await fetch('/api/updates/refresh', { method: 'POST' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
     var out = await res.json();
-    if (out.ok) {
-      var upd = await fetch('/api/updates');
-      DATA.pibUpdates = await upd.json();
-      var st = await fetch('/api/updates/status');
-      DATA.pibStatus = await st.json();
-      renderPib();
-      btn.querySelector('span').textContent = out.message + ' \u2713';
-    } else {
-      // structured failure — show the error and the last-known-good time
-      var st2 = await fetch('/api/updates/status');
-      DATA.pibStatus = await st2.json();
-      renderPib();
-      btn.querySelector('span').textContent = 'PIB blocked the request \u2014 showing feed from ' + (out.last_good || 'unknown') + ' \u26a0';
-    }
-  } catch (e) {
-    btn.querySelector('span').textContent = 'Fetch failed \u2014 is the backend running?';
-  }
-  setTimeout(function () { btn.disabled = false; btn.querySelector('span').textContent = 'Fetch latest releases now'; }, 4000);
+    STORE.pib_updates = await fetchCached('pib_updates', '/api/updates', true);
+    STORE.pib_status = await fetchCached('pib_status', '/api/updates/status', true);
+    renderPib();
+    btn.querySelector('span').textContent = out.ok ? (out.message + ' ✓') : ('Blocked — showing feed from ' + (out.last_good || 'cache') + ' ⚠');
+  } catch (e) { btn.querySelector('span').textContent = 'Fetch failed'; }
+  setTimeout(function () { btn.disabled = false; btn.querySelector('span').textContent = 'Fetch latest releases now'; }, 3500);
 });
 
-// ── search wiring ──
+document.getElementById('runDueRadarBtn').addEventListener('click', async function () {
+  var btn = this; btn.disabled = true; btn.querySelector('span').textContent = 'Running due crawlers…';
+  try {
+    await fetch('/api/radar/run', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({force:false}) });
+    var fresh = await fetchCached('radar', '/api/radar', true);
+    renderRadar(fresh);
+  } finally { btn.disabled = false; btn.querySelector('span').textContent = 'Run Due Crawlers Now'; }
+});
+
+document.getElementById('forceRadarBtn').addEventListener('click', async function () {
+  var btn = this; btn.disabled = true; btn.textContent = 'Running full sweep…';
+  try {
+    await fetch('/api/radar/run', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({force:true}) });
+    var fresh = await fetchCached('radar', '/api/radar', true);
+    renderRadar(fresh);
+  } finally { btn.disabled = false; btn.textContent = 'Force Full Sweep'; }
+});
+
+document.getElementById('exportVigilanceCsv').addEventListener('click', function () {
+  if (!STORE.vigilance) return;
+  downloadCsv('jandrishti_vigilance.csv', ['Title', 'Category', 'Severity', 'Detail', 'Citations'],
+    STORE.vigilance.map(function (v) {
+      return [v.title, v.category, v.severity, v.detail, (v.citations || []).map(function (c) { return c.url; }).join(' | ')];
+    }));
+});
+
+document.getElementById('exportBudgetCsv').addEventListener('click', function () {
+  if (!STORE.union_budget) return;
+  downloadCsv('jandrishti_union_budget_2526.csv', ['Ministry', 'BE_2526_Cr', 'BE_2425_Cr', 'Pct_of_Budget'],
+    STORE.union_budget.ministry_budgets.map(function (m) { return [m.ministry, m.be_2526, m.be_2425, m.pct]; }));
+});
+
+// Command Palette (Ctrl+K)
+var cmdModal = document.getElementById('cmdModal');
+var cmdInput = document.getElementById('cmdInput');
+var cmdResults = document.getElementById('cmdResults');
+
+async function openCmd() {
+  cmdModal.classList.add('open');
+  cmdInput.value = '';
+  cmdInput.focus();
+  await Promise.all([
+    fetchCached('vigilance', '/api/vigilance'),
+    fetchCached('ministries', '/api/ministries'),
+    fetchCached('states', '/api/states')
+  ]);
+  renderCmdResults('');
+}
+function closeCmd() { cmdModal.classList.remove('open'); }
+document.getElementById('cmdTrigger').addEventListener('click', openCmd);
+cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) closeCmd(); });
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') closeCmd();
+});
+cmdInput.addEventListener('input', function () { renderCmdResults(cmdInput.value); });
+
+function renderCmdResults(q) {
+  var s = q.trim().toLowerCase();
+  var hits = [];
+  (STORE.vigilance || []).forEach(function (v) {
+    if (!s || (v.title + ' ' + v.category).toLowerCase().indexOf(s) > -1)
+      hits.push({ title: v.title, sub: v.category + ' · ' + v.severity, type: 'Vigilance', sec: 'vigilance' });
+  });
+  (STORE.ministries || []).forEach(function (m) {
+    if (!s || (m.ministry + ' ' + (m.minister_in_charge || '')).toLowerCase().indexOf(s) > -1)
+      hits.push({ title: m.ministry, sub: m.minister_in_charge || 'Union Ministry', type: 'Ministry', sec: 'central' });
+  });
+  (STORE.states || []).forEach(function (st) {
+    if (!s || (st.state + ' ' + (st.chief_minister || '')).toLowerCase().indexOf(s) > -1)
+      hits.push({ title: st.state, sub: 'CM: ' + (st.chief_minister || '—'), type: 'State', sec: 'states' });
+  });
+  cmdResults.innerHTML = hits.slice(0, 14).map(function (h) {
+    return '<div class="cmd-item" data-sec="' + h.sec + '"><div><div class="cmd-title">' + esc(h.title) + '</div><div class="cmd-sub">' + esc(h.sub) + '</div></div><span class="cmd-type">' + h.type + '</span></div>';
+  }).join('') || '<div class="cmd-item"><div class="cmd-sub">No matching records.</div></div>';
+  cmdResults.querySelectorAll('.cmd-item[data-sec]').forEach(function (el) {
+    el.addEventListener('click', function () { closeCmd(); navigateTo(el.dataset.sec); });
+  });
+}
+
+// Search & Filter Wiring
 function wireSearch() {
   var ms = document.getElementById('ministerSearch'); if (ms) ms.addEventListener('input', function (e) { renderMinisters(e.target.value); });
   var mys = document.getElementById('ministrySearch'); if (mys) mys.addEventListener('input', function (e) { renderMinistries(e.target.value); });
   var ss = document.getElementById('stateSearch'); if (ss) ss.addEventListener('input', function (e) { renderStates(e.target.value); });
   var sbs = document.getElementById('stateBudgetSearch'); if (sbs) sbs.addEventListener('input', function (e) { renderStateBudgets(e.target.value); });
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+  var vs = document.getElementById('vigilanceSearch'); if (vs) vs.addEventListener('input', renderVigilance);
+
+  document.querySelectorAll('[data-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       ministerFilter = btn.dataset.filter;
-      var search = document.getElementById('ministerSearch');
-      renderMinisters(search ? search.value : '');
+      renderMinisters(document.getElementById('ministerSearch').value);
+    });
+  });
+  document.querySelectorAll('[data-vig-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-vig-filter]').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      vigFilter = btn.dataset.vigFilter;
+      renderVigilance();
     });
   });
 }
 
-// ── boot: fetch everything from the API ──
+// ═══════════════ BOOT (FAST INCREMENTAL LOAD) ═══════════════
 (async function boot() {
   try {
-    var res = await fetch('/api/all');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    DATA = await res.json();
-    renderDashKpis();
-    renderConstitutional();
-    renderMinisters();
-    renderMinistries();
-    renderStates();
-    renderUTs();
-    renderBudget();
-    renderStateBudgets();
-    renderExpenditure();
-    renderVigilance();
-    renderSources();
-    renderPib();
-    renderCharts();
+    var bootData = await fetchCached('bootstrap', '/api/bootstrap', true);
+    var meta = bootData.meta || {};
+    var radSum = (bootData.radar && bootData.radar.summary) || { healthy: 0, total: 0 };
+    document.getElementById('dashAsOf').textContent =
+      'SNAPSHOT BASE ' + (meta.as_of || '2026-09-11') + ' · LIVE RADAR ' + radSum.healthy + '/' + radSum.total + ' HEALTHY · CLICKABLE CITATIONS ON EVERY RECORD';
+    document.getElementById('radarPillText').textContent = 'Radar ' + radSum.healthy + '/' + radSum.total;
     wireSearch();
+    var initialSection = (window.location.hash || '#dashboard').replace('#', '');
+    await navigateTo(initialSection);
     document.getElementById('loader').classList.add('hidden');
   } catch (e) {
     document.getElementById('loader').classList.add('hidden');
